@@ -6,11 +6,13 @@ A 3D loading planner for fabric rolls, accessory cartons, pallets, and finished-
 
 ## Quick start
 
-1. [Download the offline ZIP](https://github.com/cesare0504/loadbox/archive/refs/heads/main.zip) and extract it.
+1. [Download the offline ZIP](https://github.com/cesare0504/loadbox/releases/latest/download/LoadBox-offline.zip) and extract it.
 2. Open the extracted `index.html` in Chrome or Edge. The single file is self-contained and works without internet access.
 3. Use the language switch at the top. Choose **Examples / New plan** to try a sample load, or start with your own cargo.
 
 Need to use it directly in a phone browser or sync two devices? Open the separate [online edition](https://cargo-workbench-sync.ybx1247185403.chatgpt.site). Offline and online data are stored separately. To move your work, export a full backup and import it in the other edition.
+
+The repository retains the earlier sync server source for reference. The offline ZIP does not include or use those files.
 
 ## Features
 
