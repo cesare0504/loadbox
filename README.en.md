@@ -1,4 +1,4 @@
-# LoadBox · 装柜吧 v1.23
+# LoadBox · 装柜吧 v1.26
 
 [简体中文 README](README.md)
 
