@@ -1,8 +1,8 @@
-# LoadBox · 装柜吧
+# LoadBox · 装柜吧 v1.19
 
 [简体中文 README](README.md)
 
-A 3D loading planner for fabric rolls, accessory cartons, pallets, and finished-goods cartons. Switch between English and Simplified Chinese. No installation, login, or server is needed.
+A 3D load planner built for textile and apparel shipping teams, with support for fabric rolls, accessory cartons, pallets, and finished-goods cartons. Switch between English and Simplified Chinese. No installation, login, or server is needed.
 
 ## Quick start
 
@@ -13,6 +13,11 @@ A 3D loading planner for fabric rolls, accessory cartons, pallets, and finished-
 Need to use it directly in a phone browser or sync two devices? Open the separate [online edition](https://cargo-workbench-sync.ybx1247185403.chatgpt.site). Offline and online data are stored separately. To move your work, export a full backup and import it in the other edition.
 
 The repository retains the earlier sync server source for reference. The offline ZIP does not include or use those files.
+
+## New in v1.19
+
+- **Compare layouts:** try alternatives with one cargo list without relaxing specified positions or required quantities. The selected layout is reflected in the diagram and exports.
+- **A4 loading sheet:** print the selected layout, load order, loaded and remaining cargo, and a place to note on-site changes. Use your system print dialog to save a PDF.
 
 ## Features
 

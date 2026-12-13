@@ -45,8 +45,20 @@
  table{font-size:13px}th,td{padding:8px 9px}
 }
 @media print{.phone-only{display:none!important}body #edit,body .calc{display:block!important}}
+.lb-candidates[hidden]{display:none!important}
+.lb-candidate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:9px}
+.lb-candidate{border:1px solid #dce5eb;border-radius:9px;padding:10px 11px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.lb-candidate.lb-current{border-color:#2d9c91;background:#f5fbfb}
+.lb-candidate h3{font-size:15px;margin:0}
+.lb-candidate dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 7px;font-size:13px;margin:0}
+.lb-candidate dd{margin:0;text-align:right;font-weight:650}
+.lb-candidate p{font-size:13px}
+.lb-candidate button{margin-top:auto;text-wrap:wrap}
+#lbCandidateDetail ul{margin:6px 0 0;padding-left:1.25em}
+@media print{.lb-candidates{display:none!important}}
+
 </style>
-<header><div class="tools"><svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10L18 2l15 8v16l-15 8-15-8zM3 10l15 8 15-8M18 18v16M8 14v12m5-9v11m10-11v11m5-14v12"/></svg><h1>装柜吧 · LoadBox</h1><span style="color:#adced6" id="headerKind">40HQ</span><span style="color:#adced6">v1.18 · 离线版</span></div>
+<header><div class="tools"><svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10L18 2l15 8v16l-15 8-15-8zM3 10l15 8 15-8M18 18v16M8 14v12m5-9v11m10-11v11m5-14v12"/></svg><h1>装柜吧 · LoadBox</h1><span style="color:#adced6" id="headerKind">40HQ</span><span style="color:#adced6">v1.19 · 离线版</span></div>
 <div class="tools desk-tools"><span id="status"></span><button onclick="samples()">示例 / 新建</button><button onclick="$('file').click()">打开方案</button><input id="file" type="file" accept=".json" hidden><button onclick="savePlan()">保存方案</button><button onclick="showRecords()">实装台账</button><button class="primary" onclick="csv()">导出配载表</button></div><div class="language-switch" data-user-text role="group" aria-label="Language"><button type="button" data-language="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" aria-pressed="false">EN</button></div><button class="phone-only" onclick="$('mobileMenu').showModal()">工具</button></header>
 <main><aside id="edit"><div class="phone-only intro"><strong>录入本柜货物</strong><p>先选柜型，再填包装尺寸。填好后点底部「看排布」。</p></div><div id="mobileValidation" class="phone-only" role="status" hidden></div><section class="panel pad"><div class="row"><h2>货物清单</h2><button class="btnlink" onclick="$('paste').showModal()">从 Excel 粘贴</button></div>
 <div class="tight next" id="containerChoice"></div><details class="next" id="commonProfiles" open><summary>常用规格</summary><div class="next" id="profileChoice"></div><div class="sub good" id="profileStatus" role="status"></div></details><div class="muted">包装外尺寸用 cm，重量用 kg，同尺寸布卷共用排位。每种物料可设为「必须装足」或「可以减量」，需求不改，未装的记余货。数字框留空按 0 处理，可直接输入。电脑版用 ↑ ↓ ← → 切换输入格。</div><div id="items"></div><div class="add"><button onclick="add('r')">＋ 面料卷</button><button onclick="add('b')">＋ 辅料箱</button><button onclick="add('p')">＋ 托盘</button></div></section>
@@ -54,6 +66,7 @@
 <details class="panel pad next" id="detailedDims"><summary>柜内尺寸、门洞与载重</summary><div id="dims"></div><p>预设取自 <span>Maersk 干货柜规格</span>，仅供预算。实际以柜体铭牌、柜门实测和线路限重为准。门洞校验是单件静态尺寸检查，不验证进柜转弯、受力或绑扎。</p></details>
 <details class="panel pad next"><summary>计算依据与限制</summary><p>纵摆时包装长和占位直径相同的货物按首次出现顺序合并排布，底层取柜宽可放卷数，次层少一卷，按圆心高度差 0.866 倍直径交错。最后一排可贴柜门。不同规格的零头可能各占一排，可调整顺序。点击单品试满可单独测出该品种整柜容量，不改变清单。</p><p>横摆以整列平码，余下两块地面可立摆，立卷上方不叠加。辅料箱按同规格成垛，可水平转向；可选先试填末排前的空隙，也可划柜头独立区。试算会保留无法装入的货物，不保证最优解。</p><p>纸箱排布基于 <span>ContainerLoader</span> 的 MIT 开源算法。数据仅在本机处理。</p></details></aside>
 <div class="calc"><div class="phone-only intro"><strong>装柜预排</strong><p>先看装入量和体积利用率，再看每一区怎么摆。</p></div><div id="alert"></div><section class="panel metric" id="stats"></section><section class="panel next" aria-label="体积估算"><div class="metric volumetric" id="volumeStats"></div><div class="helper" id="volumeNote"></div></section>
+<section class="panel pad next lb-candidates" id="lbCandidatePanel" data-loadbox-comparison hidden><h2>排法对比</h2><p class="help" id="lbCandidateNote"></p><div class="lb-candidate-grid next" id="lbCandidateGrid"></div><div class="help" id="lbCandidateDetail"></div></section>
 <section class="panel pad next" id="recommend" aria-live="polite"><div class="row"><h2>推荐排布</h2><button onclick="copyRecommendation()" id="copyRec">复制排布单</button></div><div id="recLead" class="next"></div><div id="recMethod" class="help"></div><div id="recSequence" class="scroll next"></div></section>
 <section class="panel next"><div class="row group"><h2>柜内排布</h2><div class="tight tabs" id="views"><button data-view="iso">立体</button><button data-view="top">俯视</button><button data-view="side">侧视</button><button data-view="face">看单排</button><button onclick="resetView()">复位</button></div></div>
 <div class="vis"><canvas id="cv" aria-label="集装箱内布卷、纸箱和托盘位置"></canvas><div class="tag" id="direction"></div></div>
@@ -1128,7 +1141,7 @@ function addPalletTop(t,p,mode="default",bridge=false){
  p.topAdded=done;p.topReasons=diagnostics;p.joinedInfo=joinedInfo;p.topCount=sum([...done.values()],x=>x);
  return p;
 }
-function priorityPlan(t){
+function priorityPlan(t, testCandidate){
  const entries=t.items.map((a,i)=>({a,i}));
  const active=entries.filter(x=>x.a.n),needed=active.filter(x=>x.a.required).map(x=>x.i),optional=active.filter(x=>!x.a.required).map(x=>x.i);
  const same=entries.filter(x=>x.a.required).concat(entries.filter(x=>!x.a.required));
@@ -1179,6 +1192,7 @@ function priorityPlan(t){
    q.assignment=assign;
    const rank=rankPlan(q);
    if(topOpts){q.topCompare=compare;q.topSelected=name(modes[j]);}
+   testCandidate?.(q);
    if(better(rank,localRank)){local=q;localRank=rank;}
    if(better(rank,bestRank)){best=q;bestRank=rank;}
   }
@@ -1221,9 +1235,9 @@ function priorityPlan(t){
  best.strategyCount=runs;if(bestBridge)best.bridgePreview=bestBridge;
  return best;
 }
-function recommendPlan(t){
+function recommendPlan(t, testCandidate){
  const activeItems=t.items.filter(a=>a.n>0);
- if(activeItems.length>1||activeItems.some(a=>isRigid(a)&&(a.place&&a.place!=='auto'||a.type==='p'&&a.side&&a.side!=='auto')))return priorityPlan(t);
+ if(activeItems.length>1||activeItems.some(a=>isRigid(a)&&(a.place&&a.place!=='auto'||a.type==='p'&&a.side&&a.side!=='auto')))return priorityPlan(t,testCandidate);
  const base=solve(t),pool=[base],active=t.items.filter(a=>a.n>0);
  const rowCount=base.groups.filter(g=>/^第\d+排$/.test(g.label)).length;
  const rolls=active.filter(a=>a.type==='r'),boxes=active.filter(isRigid);
@@ -1239,6 +1253,7 @@ function recommendPlan(t){
   pool.push(solve({...t,layout:'stripeW'}),solve({...t,layout:'stripeL'}));
  // Never trade away units of a different requested item to inflate the total.
  const ok=pool.filter(p=>p.arr.every((a,i)=>loaded(a)>=loaded(base.arr[i])));
+ for(const candidate of ok)testCandidate?.(candidate);
  const best=ok.reduce((a,b)=>b.pieces.length>a.pieces.length?b:a,base);
  // Keep the controls tied to the longitudinal configuration, even if only upright wins.
  if(!best.crossLimit)best.crossLimit=base.crossLimit??0;
@@ -1327,12 +1342,145 @@ function renderVolumes(p){
   ['体积利用率',v.rate==null?'—':fmt(v.rate,1)+'%']].map(([a,b])=>'<div><span>'+a+'</span><strong>'+b+'</strong></div>').join('');
  $('volumeNote').textContent='利用率 = 推荐方案装货体积 ÷ 柜内体积。布卷按圆柱、箱和托盘按外廓体积；地面布卷用排布直径，托面用包装外径。跨缝待核候选不计入。';
 }
+// LoadBox v1.19: compare genuine outputs from the existing solver on one snapshot.
+let lbComparison=null;
+function lbRequiredRank(q){
+ const r=q.arr.filter(a=>a.required&&a.n).map(a=>loaded(a)/a.n);
+ return [r.every(n=>n===1)?1:0,r.length?Math.min(...r):1,r.length?sum(r,n=>n)/r.length:1];
+}
+function lbRankCmp(a,b){
+ if(!b)return 1;
+ for(let i=0;i<a.length;i++){const delta=a[i]-b[i];if(Math.abs(delta)>1e-9)return delta>0?1:-1;}
+ return 0;
+}
+function lbFragmentation(q){
+ const spans=new Map();
+ for(const x of q.pieces){
+  const id=x.a.id;
+  if(!spans.has(id))spans.set(id,[]);
+  spans.get(id).push([x.x,x.x+x.dx]);
+ }
+ let gap=0,segments=0;
+ for(const spansByItem of spans.values()){
+  spansByItem.sort((a,b)=>a[0]-b[0]);let edge=spansByItem[0][1];
+  for(const [start,end] of spansByItem){
+   if(start>edge+0.01){gap+=start-edge;segments++;}
+   edge=Math.max(edge,end);
+  }
+ }
+ return [segments,gap];
+}
+function lbFingerprint(q){
+ const f=n=>Math.round(n*10000);
+ return q.pieces.map(x=>[x.a.id,x.dir,f(x.x),f(x.y),f(x.z),f(x.dx),f(x.dy),f(x.dz)].join(':')).sort().join('|');
+}
+function lbAllowedByFixed(p,t){
+ if(!t.lockLayout&&t.boxmode!=='manual')return true;
+ // The baseline retains historical behaviors. Do not offer alternate placement
+ // modes when the user locked a region or supplied a manual reserve.
+ return p.placementMode==null||p.placementMode===t.boxmode;
+}
+function lbMakeComparison(t){
+ let max=null,compact=null,maxRank=null,compactRank=null;
+ const eligible=p=>{
+  if(!lbAllowedByFixed(p,t))return;
+  const required=lbRequiredRank(p);
+  // Alternatives enabled only when every "must ship" item is fulfilled.
+  if(required[0]!==1)return;
+  const count=p.pieces.length;
+  if(maxRank&&count<maxRank[0])return;
+  const v=spaceEstimate(t,p).loaded, maxScore=[count,v];
+  const [gaps,decm]=lbFragmentation(p),compactScore=[count,-gaps,-decm,v];
+  if(lbRankCmp(maxScore,maxRank)>0){max=p;maxRank=maxScore;}
+  if(lbRankCmp(compactScore,compactRank)>0){compact=p;compactRank=compactScore;}
+ };
+ const primary=recommendPlan(t,eligible),out=[],fingerprints=[];
+ const add=(p,title)=>{
+  if(!p)return;
+  const key=lbFingerprint(p),i=fingerprints.indexOf(key);
+  if(i>=0){out[i].titles.push(title);return;}
+  fingerprints.push(key);
+  out.push({p,titles:[title],fragmentation:lbFragmentation(p),volume:spaceEstimate(t,p)});
+ };
+ add(primary,'原推荐');
+ if(lbRequiredRank(primary)[0]===1){add(max,'优先装量');add(compact,'同装量下尽量集中');}
+ for(const {p} of out)p.strategyCount=primary.strategyCount;
+ return {out,selected:0,primary};
+}
+function lbActivePlan(t){
+ const key=JSON.stringify(t);
+ if(!lbComparison||lbComparison.key!==key)lbComparison={...lbMakeComparison(t),key};
+ return lbComparison.out[lbComparison.selected].p;
+}
+function lbRenderComparison(){
+ const panel=$('lbCandidatePanel'),grid=$('lbCandidateGrid'),note=$('lbCandidateNote'),summary=$('lbCandidateDetail');
+ const c=lbComparison;
+ panel.hidden=!plan||!c||!state.items.some(a=>a.n);
+ if(panel.hidden){grid.replaceChildren();summary.replaceChildren();return;}
+ const elt=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;};
+ const metrics=(q,volume)=>[
+  ['装入件数',fmt(q.pieces.length)],['余货件数',fmt(sum(q.arr,a=>a.left))],
+  ['装货体积（估算）',fmt(volume.loaded,2)+' m³'],['货物毛重 · kg',fmt(q.used,1)],['体积利用率',volume.rate==null?'—':fmt(volume.rate,1)+'%']
+ ];
+ const shortage=lbRequiredRank(c.primary)[0]!==1;
+ note.textContent=shortage?'当前试算未找到满足全部必装货物的排法；以下仅供排查，不代表无解。':
+  c.out.length===1?'本次试算的目标得出同一摆法，没有额外候选。':'输入只填一次。所选方案将用于下方的图、配载表和装柜单。';
+ grid.replaceChildren();
+ for(const [i,{p,titles,fragmentation,volume}] of c.out.entries()){
+  const card=elt('article',null,'lb-candidate'+(c.selected===i?' lb-current':''));
+  const h=elt('h3',titles.join(' / '));card.append(h);
+  const dl=elt('dl');
+  for(const [l,v] of metrics(p,volume))dl.append(elt('dt',l),elt('dd',v));
+  if(!shortage){dl.append(elt('dt','同品货物纵向断开处'),elt('dd',fmt(fragmentation[0])));}
+  const zoneEntries=Object.entries(p.usedZones??{});
+  if(zoneEntries.length){
+   const value=elt('dd');
+   zoneEntries.forEach(([z,n],j)=>{if(j)value.append(' / ');value.append(elt('span',zoneName[z]??'—'),' '+fmt(n));});
+   dl.append(elt('dt','已装箱／托盘分区'),value);
+  } else if(p.gapBoxes)dl.append(elt('dt','末排前补装件数'),elt('dd',fmt(p.gapBoxes)));
+  card.append(dl);
+  const shortages=p.arr.filter(a=>a.required&&a.left).length;
+  card.append(elt('p',shortages?'存在必装缺口':p.arr.some(a=>a.n&&a.required)?'必装货物已装足':'没有标记必装货物',shortages?'warn':'good'));
+  const button=elt('button',c.selected===i?'当前方案':'使用这套方案',c.selected===i?'primary':'');
+  button.type='button';button.setAttribute('aria-pressed',String(c.selected===i));button.dataset.lbCandidateIndex=String(i);
+  button.addEventListener('click',()=>{
+   if(c!==lbComparison||c.key!==JSON.stringify(state)||i===c.selected)return;
+   c.selected=i;sel=-1;update();
+   const target=grid.querySelector('[data-lb-candidate-index="'+i+'"]');
+   target?.focus({preventScroll:true});
+  });
+  card.append(button);grid.append(card);
+ }
+ summary.replaceChildren();
+ const selected=c.out[c.selected].p;
+ const entries=selected.arr.filter(a=>a.n&&(a.left||a.place&&a.place!=='auto'));
+ if(entries.length){
+  const list=elt('ul');
+  for(const a of entries){
+   const row=elt('li'),name=elt('strong',a.name);
+   name.dataset.userText='';row.append(name,document.createTextNode(' · '));
+   if(a.left){
+    const cause=itemStackCap(state,a)===0?'尺寸、门洞或摆法限制':selected.used+a.kg>state.limit+1e-6?'剩余限重不足':'本轮没有找到额外排位';
+    row.append(elt('span',a.required?'必装缺口':'余货'),' '+fmt(a.left)+' '+unitOf(a)+' · ',elt('span',cause));
+    if(a.place&&a.place!=='auto')row.append(' · ');
+   }
+   if(a.place&&a.place!=='auto')row.append(elt('span','指定位置'),document.createTextNode('：'),elt('span',zoneName[a.place]??'—'));
+   list.append(row);
+  }
+  summary.append(list);
+ }
+}
+window.loadboxActiveCandidateLabel=()=>{
+ const c=lbComparison;
+ return c?(c.out[c.selected]?.titles??[]).map(x=>window.loadboxText?.(x)??x).join(' / '):'';
+};
+
 function update(){
  stopReplay();viewLayer=0;$('layerNo').value=0;
  if([state.L,state.W,state.H].every(x=>Number.isFinite(x)&&x>0)){syncItemStacks();syncTopLayers();}
  let msg=valid(state);$('alert').textContent=msg;const hint=$('mobileValidation');hint.textContent=msg;hint.hidden=!msg;
- if(msg){plan=null;renderVolumes(null);$('gapPanel').hidden=true;$('recommend').hidden=true;$('stats').innerHTML='<div>请检查输入</div>';for(let k of ['parts','key','flow','zones','out','compare','prog','direction'])$(k).innerHTML='';$('progress').max=0;$('status').textContent='待修正';document.querySelectorAll('[id^=row]').forEach(x=>x.textContent='');draw();return}
- let p=plan=recommendPlan(state);renderVolumes(p);syncRuleInputs(p);gapSummary(p);renderRecommendation(p);let {pieces,groups,used,arr,rolls,boxes,gap,linear}=p,rl=sum(rolls,loaded),bl=sum(boxes,loaded),nr=sum(rolls,a=>a.n),nb=sum(boxes,a=>a.n);
+ if(msg){plan=null;lbComparison=null;lbRenderComparison();renderVolumes(null);$('gapPanel').hidden=true;$('recommend').hidden=true;$('stats').innerHTML='<div>请检查输入</div>';for(let k of ['parts','key','flow','zones','out','compare','prog','direction'])$(k).innerHTML='';$('progress').max=0;$('status').textContent='待修正';document.querySelectorAll('[id^=row]').forEach(x=>x.textContent='');draw();return}
+ let p=plan=lbActivePlan(state);lbRenderComparison();renderVolumes(p);syncRuleInputs(p);gapSummary(p);renderRecommendation(p);let {pieces,groups,used,arr,rolls,boxes,gap,linear}=p,rl=sum(rolls,loaded),bl=sum(boxes,loaded),nr=sum(rolls,a=>a.n),nb=sum(boxes,a=>a.n);
  try{localStorage.setItem(storage,JSON.stringify(state));localStorage.setItem('roll-v18-opened','1');$('status').textContent='本机已暂存'}catch{$('status').textContent='请手动保存'}
  $('stats').innerHTML=[['装入布卷 / 需求',fmt(rl)+' / '+fmt(nr),rl<nr],[boxes.some(a=>a.type==='p')?'箱／托盘 / 需求':'装入纸箱 / 需求',fmt(bl)+' / '+fmt(nb),bl<nb],['货物毛重 · kg',fmt(used,1)],['剩余货重额度 · kg',fmt(Math.max(0,state.limit-used),1)]].map(([l,v,red])=>'<div><span>'+l+'</span><strong class="'+(red?'warn':'good')+'">'+v+'</strong></div>').join('');
  const itemVolumes=spaceEstimate(state,p).by;
@@ -1466,8 +1614,257 @@ if(smallScreen.matches){document.body.dataset.phone='edit';$('commonProfiles').o
 window.addEventListener('resize',draw);if(syncSavedProfiles())persistDb();refresh();
 </script>
 <script>
+/* LoadBox v1.19: native, standalone A4 loading instruction sheet. */
+(() => {
+  'use strict';
+  const host = document.getElementById('recommend');
+  if (!host || window.loadboxPrintSheet) return;
+  const q = id => document.getElementById(id);
+  const english = () => document.documentElement.lang.toLowerCase().startsWith('en');
+  const bi = (a,b) => english() ? b : a;
+  const text = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+  const tr = v => english() ? (window.loadboxText?.(String(v ?? '')) ?? String(v ?? '')) : String(v ?? '');
+  const fixed = (v,d=0) => Number.isFinite(v) ? (Math.round(v*10**d)/10**d).toLocaleString(english()?'en-US':'zh-CN',{maximumFractionDigits:d}) : '—';
+  const unit = a => a?.type==='r' ? bi('卷','rolls') : a?.type==='p' ? bi('托','pallets') : bi('箱','cartons');
+  const dirName = {x:['纵摆','Lengthwise'],y:['横摆','Crosswise'],z:['立摆','Upright']};
+  const placement = {head:['柜头','Front'],mid:['柜中','Middle'],tail:['柜尾','Doors'],auto:['自动','Auto']};
+  const style = document.createElement('style');
+  style.id = 'loadbox-sheet-style';
+  style.textContent = `
+    #loadboxSheetDialog {width:min(960px,calc(100vw - 18px));max-height:92dvh;margin:auto;overflow:auto;padding:14px}
+    #loadboxSheetDialog .lb-sheet-toolbar {position:sticky;top:-14px;z-index:2;display:flex;gap:7px;flex-wrap:wrap;align-items:center;background:#eef7f6;padding:8px;margin:0 0 10px;border-radius:7px}
+    #loadboxSheetDialog .lb-sheet-toolbar span {flex:1 1 230px;font-size:13px;color:#405d66}
+    .lb-sheet {box-sizing:border-box;color:#102b38;background:white;font:14px/1.35 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+    .lb-sheet h1,.lb-sheet h2,.lb-sheet p {margin:0}
+    .lb-sheet h1 {font-size:1.58em;letter-spacing:0}
+    .lb-sheet h2 {font-size:1.1em;margin:8px 0 3px;break-after:avoid-page}
+    .lb-sheet .lb-head {display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border-bottom:2px solid #29515d;padding-bottom:5px}
+    .lb-sheet .lb-meta {flex:0 1 43%;text-align:right;overflow-wrap:anywhere}
+    .lb-sheet .lb-caption,.lb-sheet .lb-note {font-size:.88em;overflow-wrap:anywhere}
+    .lb-sheet .lb-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:7px 0 4px}
+    .lb-sheet .lb-stats div {border:1px solid #9ab0b7;padding:3px 4px}
+    .lb-sheet .lb-stats b {font-size:1.14em;display:block}
+    .lb-sheet .lb-dims {margin:3px 0;overflow-wrap:anywhere}
+    .lb-sheet .lb-diagram {border:1px solid #9ab0b7;padding:3px 5px;break-inside:avoid-page}
+    .lb-sheet .lb-diagram svg {width:100%;height:auto;display:block}
+    .lb-sheet table {width:100%;margin:0;border-collapse:collapse;font-size:.87em;table-layout:fixed;white-space:normal}
+    .lb-sheet table tr {break-inside:avoid-page}
+    .lb-sheet table thead {display:table-header-group}
+    .lb-sheet th,.lb-sheet td,.lb-sheet td:first-child {white-space:normal;text-align:left;overflow-wrap:anywhere;word-break:normal;min-width:0;vertical-align:top;border:1px solid #a9b9bd;padding:2px 4px;color:#102b38;line-height:1.2}
+    .lb-sheet th {background:#edf3f3;font-weight:650}
+    .lb-sheet .lb-n {text-align:right}
+    .lb-sheet .lb-alert {border:1px solid #8a421d;color:#752b0d;font-weight:700;padding:4px 5px;margin:5px 0;overflow-wrap:anywhere}
+    .lb-sheet .lb-foot {border-top:1px solid #9ab0b7;margin-top:7px;padding-top:4px;break-inside:avoid-page}
+    .lb-sheet .lb-onsite {margin-top:5px;font-size:.90em}
+    .lb-sheet .lb-onsite span {display:block;height:1.45em;border-bottom:1px solid #9ab0b7}
+    .lb-sheet .lb-notes {margin:3px 0 2px;padding-left:1.2em;font-size:.88em}
+    .lb-sheet .lb-notes li {overflow-wrap:anywhere;break-inside:avoid-page}
+    #loadboxSheetPrint {display:none}
+    @media(max-width:580px) {
+      #loadboxSheetDialog {padding:9px}
+      #loadboxSheetDialog .lb-sheet-toolbar{top:-9px}
+      #loadboxSheetDialog .lb-sheet {font-size:12px}
+      #loadboxSheetDialog .lb-sheet .lb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #loadboxSheetDialog th,#loadboxSheetDialog td{padding:3px 2px;font-size:11px}
+      #loadboxSheetDialog .lb-meta {font-size:11px}
+    }
+    @media print {
+      @page loadboxA4 {size:A4 portrait;margin:11mm}
+      body.lb-sheet-printing,html:has(body.lb-sheet-printing) {margin:0!important;padding:0!important;width:auto!important;height:auto!important;overflow:visible!important;background:white!important}
+      body.lb-sheet-printing > :not(#loadboxSheetPrint) {display:none!important}
+      body.lb-sheet-printing > #loadboxSheetPrint {display:block!important;position:static!important;float:none!important;box-shadow:none!important}
+      #loadboxSheetPrint .lb-sheet {page:loadboxA4;font-size:10pt;line-height:1.25;color:#111;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      #loadboxSheetPrint .lb-sheet h2 {margin-top:6px}
+      #loadboxSheetPrint .lb-sheet table {font-size:8.6pt}
+      #loadboxSheetPrint .lb-sheet th,#loadboxSheetPrint .lb-sheet td {padding:2px 3px}
+    }
+  `;
+  document.head.append(style);
+
+  const reportTitle = () => bi('装柜作业单','Loading instruction sheet');
+  const buttonName = () => bi('打印作业单','Print loading sheet');
+  const entries = [
+    [host.querySelector('.row'), 'loadboxSheetButton'],
+    [q('mobileMenu')?.querySelector('.mobile-menu-grid'),'loadboxSheetMobileButton']
+  ];
+  const buttons = [];
+  for (const [target,id] of entries) {
+    if (!target) continue;
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = id; b.setAttribute('data-user-text','');
+    b.addEventListener('click', () => {if (id.endsWith('MobileButton')) q('mobileMenu')?.close(); openSheet();});
+    target.append(b); buttons.push(b);
+  }
+  const buttonsLabel = () => buttons.forEach(b => {b.textContent=buttonName();});
+  buttonsLabel();
+  new MutationObserver(buttonsLabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  const dialog = document.createElement('dialog');
+  dialog.id='loadboxSheetDialog';dialog.setAttribute('data-user-text','');
+  dialog.innerHTML='<div class="lb-sheet-toolbar"><button type="button" class="primary" data-lb-sheet="print"></button><button type="button" data-lb-sheet="close"></button><span data-lb-sheet="help"></span></div><div data-lb-sheet="preview"></div>';
+  document.body.append(dialog);
+  const slot = part => dialog.querySelector('[data-lb-sheet="'+part+'"]');
+  slot('close').addEventListener('click',()=>dialog.close());
+  slot('print').addEventListener('click',()=>printSheet());
+  const standalone = document.createElement('section');
+  standalone.id='loadboxSheetPrint'; standalone.setAttribute('data-user-text','');
+  document.body.append(standalone);
+  document.addEventListener('DOMContentLoaded',buttonsLabel,{once:true});
+
+  function grouped(p) {
+    const index=new Map();
+    for(const v of p.pieces) {
+      const k=v.g;
+      let a=index.get(k);if(!a){a=[];index.set(k,a);}a.push(v);
+    }
+    const groups=new Map((p.groups??[]).map(g=>[g.id,g]));
+    return [...index].map(([id,pieces])=>{
+      let front=Infinity,back=-Infinity,minY=Infinity,maxY=-Infinity;
+      const counts=new Map();
+      let upper=true;
+      for(const x of pieces) {
+        front=Math.min(front,x.x);back=Math.max(back,x.x+x.dx);
+        minY=Math.min(minY,x.y);maxY=Math.max(maxY,x.y+x.dy);
+        if (!x.onPallet) upper=false;
+        const key = x.a.id ?? (x.a.type+':'+x.a.name);
+        let c=counts.get(key);
+        if(!c){c={item:x.a,n:0,dirs:new Map(),layers:new Map(),upper:0};counts.set(key,c);}
+        c.n++;if(x.onPallet)c.upper++;
+        c.dirs.set(x.dir,(c.dirs.get(x.dir)??0)+1);
+        const layer=Number.isFinite(x.layer)?x.layer:1;
+        c.layers.set(layer,(c.layers.get(layer)??0)+1);
+      }
+      const g=groups.get(id);
+      return {id,g,pieces,n:pieces.length,front,back,minY,maxY,counts,upper};
+    }).sort((a,b)=>a.front-b.front||Number(a.upper)-Number(b.upper)||a.minY-b.minY||Number(a.id)-Number(b.id));
+  }
+
+  function flatPlan(t,z) {
+    const L=Number(t.L), W=Number(t.W);
+    if(!Number.isFinite(L)||L<=0||!Number.isFinite(W)||W<=0)return '';
+    const originX=13, originY=11, width=754, height=58;
+    const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
+    const scaleX=x=>originX+clamp(x/L,0,1)*width, scaleY=y=>originY+clamp(y/W,0,1)*height;
+    const palette=['#e0f0ec','#dde8f3','#f5e8cc','#e8e4f2','#f3e0df'];
+    const marks=[];
+    for(let i=0;i<z.length;i++) {
+      const v=z[i],x=scaleX(v.front), y=scaleY(v.minY);
+      const w=Math.max(1,scaleX(v.back)-x),h=Math.max(1,scaleY(v.maxY)-y);
+      marks.push('<g><title>'+text('#'+(i+1)+' '+[...v.counts.values()].map(c=>c.item.name).join(', '))+'</title><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(v.upper?'none':palette[i%palette.length])+'" stroke="#39575d" stroke-width=".9"'+(v.upper?' stroke-dasharray="4 2"':'')+'/>'+(w>=19&&h>=11?'<text x="'+(x+w/2)+'" y="'+(y+h/2+4)+'" text-anchor="middle" font-size="10" fill="#102b38">'+(i+1)+'</text>':'')+'</g>');
+    }
+    let ticks='';
+    for(const t of [0,.25,.5,.75,1]){
+      const x=originX+t*width; ticks+='<path d="M'+x+' 69v5" stroke="#385159"/><text x="'+x+'" y="86" fill="#293f46" text-anchor="'+(t===0?'start':t===1?'end':'middle')+'" font-size="10">'+text(fixed(t*L,0))+'</text>';
+    }
+    return '<div class="lb-diagram"><div class="lb-caption">'+text(bi('俯视：柜头 → 柜门（cm） · 虚线为托盘上方；窄区详见下表。','Top view: front → doors (cm) · Dashed = on pallet tops; see table for narrow zones.'))+'</div><svg viewBox="0 0 780 89" role="img" aria-label="'+text(bi('柜内分区俯视示意','Container zone overview from above'))+'" xmlns="http://www.w3.org/2000/svg"><rect x="13" y="11" width="754" height="58" fill="#fafafa" stroke="#385159" stroke-width="1.4"/>'+marks.join('')+'<path d="M767 11v58" stroke="#89501d" stroke-width="3"/>'+ticks+'</svg></div>';
+  }
+  function makeTable(widths, headers, rows) {
+    return '<table><colgroup>'+widths.map(n=>'<col style="width:'+n+'%">').join('')+'</colgroup><thead><tr>'+headers.map(h=>'<th scope="col">'+text(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>typeof c==='number'?'<td class="lb-n">'+text(fixed(c))+'</td>':'<td>'+text(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  }
+  const asEach = a => a?.type==='r'?bi('卷','roll'):a?.type==='p'?bi('托','pallet'):bi('箱','carton');
+  function rowNotes(c) {
+    const a = c.item;
+    const ds = [...c.dirs].map(([dir,n])=>(dirName[dir]?bi(...dirName[dir]):asEach(a))+' '+fixed(n));
+    const stack=[...c.layers].sort((p,q)=>p[0]-q[0]).map(([,n])=>fixed(n));
+    const bottom=stack.length>1?bi('；底到顶 ','; bottom→top ')+stack.join('/'):'';
+    return ds.join(bi('、',', '))+bottom+(c.upper?bi('；托盘上方，现场确认承托','; on pallet tops, verify support'):'');
+  }
+  function makeSheet(t,p) {
+    const arr=(p.arr??[]).filter(a=>Number(a.n)>0);
+    const groups=grouped(p);
+    const totals=arr.reduce((r,a)=>({asked:r.asked+Number(a.n??0),left:r.left+Number(a.left??0)}),{asked:0,left:0});
+    const misses=arr.filter(a=>a.required&&a.left>0);
+    const stats = spaceEstimate(t,p);
+    const d = new Date();
+    const date = d.toLocaleDateString(english()?'en-GB':'zh-CN');
+    const W=bi('宽','W'), H=bi('高','H'), kind=t.kind==='custom'?bi('自定义','Custom'):(t.kind??'');
+    const method = window.loadboxActiveCandidateLabel?.() || p.candidateLabel || p.label || bi('推荐基准','Recommended baseline');
+    const itemHeader=[bi('货物 / 单位','Cargo / unit'),bi('要求','Priority'),bi('需求','Needed'),bi('装入','Loaded'),bi('剩余','Left'),bi('规格与限制','Specs and limits')];
+    const itemRows=arr.map(a=>{
+      const form=a.type==='r'?fixed(a.l,1)+' × Ø'+fixed(a.d,1):[a.l,a.w,a.h].map(x=>fixed(x,1)).join(' × ');
+      const top = a.type==='p'&&a.topLoad===1?bi('；托面限重 ','; pallet-top limit ')+fixed(a.topKg,1)+' kg':'';
+      const loc=placement[a.place??'auto'];
+      const limit=form+' cm · '+fixed(a.kg,1)+' kg/'+asEach(a)+bi(' · 叠层≤',' · layers ≤')+fixed(a.stack)+(loc&&a.place!=='auto'&&a.place?bi(' · ',' · ')+bi(...loc):'')+top;
+      return [a.name+' / '+asEach(a),a.required?bi('必装','Required'):bi('可减','Flexible'),a.n,Math.max(0,Number(a.n)-Number(a.left??0)),Number(a.left??0),limit];
+    });
+    const tableRows=groups.map((g,i)=>{
+      const lines=[...g.counts.values()];
+      const sum=lines.map(c=>c.item.name+' '+fixed(c.n)+' '+unit(c.item)).join(bi('；','; '));
+      const arrangement=lines.map(c=>(lines.length>1?c.item.name+': ':'')+rowNotes(c)).join(bi('；','; '));
+      return ['#'+(i+1)+(g.upper?bi(' 托上',' top'):''),fixed(g.front,1)+'–'+fixed(g.back,1),sum,arrangement];
+    });
+    const stat = (n,v)=>'<div><span>'+text(n)+'</span><b>'+text(v)+'</b></div>';
+    const warnings=[...new Set((p.warnings??[]).filter(Boolean).map(tr))];
+    if(p.bridgePreview?.pieces?.some(x=>x.bridgeGap>0))warnings.push(bi('跨缝排法是待审的理论候选，未计入本作业单。','Cross-gap arrangements are theoretical candidates that need review and are not included here.'));
+    return '<article class="lb-sheet"><div class="lb-head"><div><h1>'+text(reportTitle())+'</h1><p class="lb-caption">'+text(bi('装柜吧 · LoadBox / 预排，不是装运指令','LoadBox / Planning aid, not a transport approval'))+'</p></div><div class="lb-meta"><b>'+text(kind)+'</b><br>'+text(date)+(method?'<br>'+text(tr(method)):'')+'</div></div>'+
+      '<div class="lb-stats">'+stat(bi('需求 / 件','Requested / items'),fixed(totals.asked))+stat(bi('装入 / 件','Loaded / items'),fixed(p.pieces.length))+stat(bi('待安排 / 件','Left / items'),fixed(totals.left))+stat(bi('利用率','Volume use'),stats.rate==null?'—':fixed(stats.rate,1)+'%')+'</div>'+
+      '<p class="lb-caption lb-dims">'+text(bi('内廓 ','Interior ')+[t.L,t.W,t.H].map(x=>fixed(x,1)).join(' × ')+' cm · '+bi('门洞 ','Door ')+W+' '+fixed(t.dw,1)+' × '+H+' '+fixed(t.dh,1)+' cm · '+bi('估计毛重/限重 ','Gross/payload ')+fixed(p.used,1)+' / '+fixed(t.limit,1)+' kg · '+bi('装货/柜容 ','Volume/interior ')+fixed(stats.loaded,2)+' / '+fixed(stats.container,2)+' m³')+'</p>'+
+      (misses.length?'<div class="lb-alert">'+text(bi('必装项未装足，不应作为可执行方案。缺少：','Required cargo does not fit. Do not use this as an executable loading plan. Short: ')+misses.map(a=>a.name+' '+fixed(a.left)+' '+unit(a)).join(bi('；','; ')))+'</div>':'')+
+      '<h2>'+text(bi('装入与剩余','Loaded and remaining'))+'</h2>'+
+      (itemRows.length?makeTable([26,12,9,9,9,35],itemHeader,itemRows):'<p class="lb-note">'+text(bi('没有录入有需求数量的货物。','No cargo with a requested quantity.'))+'</p>')+
+      '<h2>'+text(bi('分区与作业顺序','Zones and loading sequence'))+'</h2>'+
+      (groups.length?flatPlan(t,groups)+makeTable([12,15,38,35],[bi('分区','Zone'),bi('距柜头 cm','From front (cm)'),bi('货物与数量','Cargo and quantity'),bi('摆放 / 分层','Orientation / layers')],tableRows):'<p class="lb-note">'+text(bi('无可打印排位；请核对货物和约束。','No positions to print. Check the cargo and constraints.'))+'</p>')+
+      '<div class="lb-foot"><p class="lb-note">'+text(bi('顺序为柜头至柜门的建议，同区先下后上。现场复核门洞与转弯空间、承压支撑、限重及绑扎防滚；本工具不验证真实装柜路径或车辆道路限重。','Suggested order: front to doors, lower layers before upper ones. On site, verify doorway and maneuvering room, bearing support, weight limits, restraint and roll blocking. The tool does not validate the real loading path or route limits.'))+'</p>'+
+      (warnings.length?'<ul class="lb-notes">'+warnings.map(w=>'<li>'+text(w)+'</li>').join('')+'</ul>':'')+
+      '<div class="lb-onsite"><b>'+text(bi('现场调整','On-site adjustments'))+'</b><span aria-hidden="true"></span><span aria-hidden="true"></span></div></div></article>';
+  }
+  function openSheet() {
+    if (!plan || !state) {alert(bi('请先录入货物并计算排布。','Enter cargo and calculate a plan first.')); return;}
+    slot('print').textContent=bi('打印 / 存成 PDF','Print / Save as PDF');
+    slot('close').textContent=bi('关闭','Close');
+    slot('help').textContent=bi('A4 纵向。内容较多时自动续页。手机没有打印选项时，请用电脑。','A4 portrait; longer lists continue on extra pages. If your phone cannot print, use a desktop browser.');
+    slot('preview').innerHTML=makeSheet(state,plan);
+    dialog.setAttribute('aria-label',reportTitle());
+    if (!dialog.open) dialog.showModal();
+  }
+  let printing=false;
+  function printSheet() {
+    if (printing || !plan || !state) return;
+    standalone.innerHTML=makeSheet(state,plan);
+    const reopen=dialog.open;
+    if (reopen) dialog.close();
+    printing=true;
+    document.body.classList.add('lb-sheet-printing');
+    const cleanup=()=>{
+      window.removeEventListener('afterprint',cleanup);
+      document.body.classList.remove('lb-sheet-printing');
+      standalone.replaceChildren(); printing=false;
+      if(reopen&&!dialog.open)dialog.showModal();
+    };
+    window.addEventListener('afterprint',cleanup,{once:true});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      try{window.print();}
+      catch{cleanup();alert(bi('此浏览器不支持打印，请改用电脑。','Printing is not available here. Try a desktop browser.'));}
+    }));
+  }
+  window.loadboxPrintSheet=openSheet;
+})();
+
+</script>
+<script>
 (()=>{
-const pairs=`装柜吧 · LoadBox|LoadBox
+const pairs=`排法对比|Compare loading layouts
+原推荐|Original recommendation
+优先装量|Most pieces
+同装量下尽量集中|Keep items together at the same count
+当前试算未找到满足全部必装货物的排法；以下仅供排查，不代表无解。|The search did not find a layout meeting all required quantities. This result is diagnostic, not proof that none exists.
+本次试算的目标得出同一摆法，没有额外候选。|The search returned the same layout for these goals. No additional candidate is shown.
+输入只填一次。所选方案将用于下方的图、配载表和装柜单。|Enter cargo once. Your choice drives the diagram, export, and loading sheet.
+装入件数|Pieces loaded
+余货件数|Pieces left
+同品货物纵向断开处|Lengthwise breaks within an item
+存在必装缺口|Required quantity not met
+必装货物已装足|All required cargo loaded
+没有标记必装货物|No items marked as required
+当前方案|Current layout
+使用这套方案|Use this layout
+必装缺口|Required shortfall
+指定位置|Specified position
+已装箱／托盘分区|Loaded carton/pallet zones
+末排前补装件数|Pieces fitted before the last row
+尺寸、门洞或摆法限制|Size, doorway or orientation limit
+剩余限重不足|Insufficient remaining payload
+本轮没有找到额外排位|No additional placement found in this search
+装柜吧 · LoadBox|LoadBox
 装柜工作台|LoadBox
 离线版|Offline edition
 工具|Tools
