@@ -100,10 +100,17 @@
 #lb23CompareWrap[hidden]{display:none}#lb23Comparisons{flex-wrap:wrap}#lb23Comparisons button[aria-pressed=true]{background:#e7f5f3;border-color:#37958d}#lb23CapacityItem{max-width:100%}
  .lb24-draft-tools{flex-wrap:wrap}#lb24PreviousButton[hidden],#lb24Bridge[hidden]{display:none}#lb23OpenSim:disabled{background:#e6ebed;color:#526572;border-color:#d0dcdf;cursor:not-allowed}#lb23ResultBody[aria-busy=true]{opacity:.65}
 #options label[hidden]{display:none}
+.lb27-buttons{flex-wrap:wrap}.lb27-download{display:inline-block;padding:8px 12px;background:#0e6d69;color:white;border-radius:6px;text-decoration:none}.lb27-download:hover{background:#095b56}
+#lb27ExportText{display:block;width:100%;margin-top:6px;resize:vertical;white-space:pre;font:12px/1.42 ui-monospace,monospace}
+.lb27-drop{display:grid;place-items:center;gap:5px;padding:18px;text-align:center;border:2px dashed #75a8ad;border-radius:9px;background:#eef8f9}.lb27-drop.dragging{border-color:#08776b;background:#d8f0e8}
+#lb27ImportStatus:empty,#lb27DropMessage:empty,#lb27ExportStatus:empty{display:none}
+#lb27DropHint[hidden],#lb27Examples[hidden]{display:none}
+#lb27DropHint{position:fixed;inset:0;z-index:9999;background:#12615b38;border:5px dashed #12615b;display:grid;place-items:center;pointer-events:none}
+#lb27DropHint span{background:white;color:#124944;font-weight:700;padding:15px 28px;border-radius:8px}
 </style>
-<header><div class="tools"><svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10L18 2l15 8v16l-15 8-15-8zM3 10l15 8 15-8M18 18v16M8 14v12m5-9v11m10-11v11m5-14v12"/></svg><h1>装柜吧 · LoadBox</h1><span style="color:#adced6" id="headerKind">40HQ</span><span style="color:#adced6">v1.26 · 离线版</span></div>
-<div class="tools desk-tools"><span id="status"></span><button onclick="samples()">示例 / 新建</button><button onclick="$('file').click()">打开方案</button><input id="file" type="file" accept=".json" hidden><button onclick="savePlan()">保存方案</button><button onclick="showRecords()">实装台账</button><button class="primary" onclick="csv()">导出配载表</button></div><div class="language-switch" data-user-text role="group" aria-label="Language"><button type="button" data-language="zh-CN" aria-pressed="true" aria-label="Chinese">ZH</button><button type="button" data-language="en" aria-pressed="false">EN</button></div><button class="phone-only" onclick="$('mobileMenu').showModal()">工具</button></header>
-<main><aside id="edit"><div id="mobileValidation" class="phone-only" role="status" hidden></div><section class="panel pad lb23-box-settings"><div class="tight lb24-draft-tools"><button type="button" class="btnlink" onclick="lb24New()">新建空白</button><button type="button" class="btnlink" id="lb24PreviousButton" onclick="lb24Resume(lb24Previous)" hidden>继续上次方案</button></div><div id="containerChoice"></div><details class="panel pad next" id="detailedDims" open><summary>柜内尺寸、门洞与载重 <span class="lb23-cab-summary" id="lb23CabSummary" data-user-text></span></summary><div id="dims"></div><div class="row next"><span class="lb23-cab-label" id="lb23CabEdited" hidden>已手动修改</span><button type="button" id="lb23ResetCab" class="btnlink" onclick="lb23RestoreCab()" hidden>恢复该柜型预设</button></div><p>预设取自 <span>Maersk 干货柜规格</span>，仅供预算。实际以柜体铭牌、柜门实测和线路限重为准。门洞校验是单件静态尺寸检查，不验证进柜转弯、受力或绑扎。</p></details><div id="lbCargoGroupQuick"></div><details class="panel pad next" id="packingRules"><summary>装柜规则 <span id="lb23RuleSummary" class="lb23-rules-summary"></span></summary><div id="options"></div></details><div id="lbCargoGroupHint"></div></section><section class="panel pad"><div class="row"><h2>货物清单</h2><div class="tight"><button class="btnlink" onclick="$('paste').showModal()">从 Excel 粘贴</button></div></div>
+<header><div class="tools"><svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10L18 2l15 8v16l-15 8-15-8zM3 10l15 8 15-8M18 18v16M8 14v12m5-9v11m10-11v11m5-14v12"/></svg><h1>装柜吧 · LoadBox</h1><span style="color:#adced6" id="headerKind">40HQ</span><span style="color:#adced6">v1.27 · 离线版</span></div>
+<div class="tools desk-tools"><span id="status"></span><button onclick="samples()">示例 / 新建</button><button onclick="lb27OpenImport()">打开方案</button><input id="file" type="file" accept=".json" hidden><button onclick="savePlan()">保存方案</button><button onclick="showRecords()">实装台账</button><button class="primary" onclick="csv()">导出配载表</button></div><div class="language-switch" data-user-text role="group" aria-label="Language"><button type="button" data-language="zh-CN" aria-pressed="true" aria-label="Chinese">ZH</button><button type="button" data-language="en" aria-pressed="false">EN</button></div><button class="phone-only" onclick="$('mobileMenu').showModal()">工具</button></header>
+<main><aside id="edit"><div id="mobileValidation" class="phone-only" role="status" hidden></div><p id="lb27ImportStatus" class="help" role="status"></p><section class="panel pad lb23-box-settings"><div class="tight lb24-draft-tools"><button type="button" class="btnlink" onclick="lb24New()">新建空白</button><button type="button" class="btnlink" id="lb24PreviousButton" onclick="lb24Resume(lb24Previous)" hidden>继续上次方案</button></div><div id="containerChoice"></div><details class="panel pad next" id="detailedDims" open><summary>柜内尺寸、门洞与载重 <span class="lb23-cab-summary" id="lb23CabSummary" data-user-text></span></summary><div id="dims"></div><div class="row next"><span class="lb23-cab-label" id="lb23CabEdited" hidden>已手动修改</span><button type="button" id="lb23ResetCab" class="btnlink" onclick="lb23RestoreCab()" hidden>恢复该柜型预设</button></div><p>预设取自 <span>Maersk 干货柜规格</span>，仅供预算。实际以柜体铭牌、柜门实测和线路限重为准。门洞校验是单件静态尺寸检查，不验证进柜转弯、受力或绑扎。</p></details><div id="lbCargoGroupQuick"></div><details class="panel pad next" id="packingRules"><summary>装柜规则 <span id="lb23RuleSummary" class="lb23-rules-summary"></span></summary><div id="options"></div></details><div id="lbCargoGroupHint"></div></section><section class="panel pad"><div class="row"><h2>货物清单</h2><div class="tight"><button class="btnlink" onclick="$('paste').showModal()">从 Excel 粘贴</button></div></div>
 
 <div class="next lb-cargo-pick-wrap">
  <div class="lb-cargo-pick-label">本柜装什么？</div>
@@ -129,7 +136,7 @@
  </details>
 </section>
 <div class="panel pad next" id="lb23SimWaiting" hidden><p id="lb24WaitingText">正在接收预排方案…</p><button type="button" onclick="lb24Return()">返回预排</button></div>
-<section class="panel pad next" id="lb23SimHeader" hidden><div class="row"><h2>独立 3D 模拟</h2><div class="tight"><button type="button" onclick="lb24Return()">返回预排</button><button type="button" class="btnlink" id="lb24Bridge" onclick="showBridge()" hidden>跨缝横摆（待核）</button><button class="primary" type="button" onclick="loadboxPrintSheet()">打印作业单</button></div></div><p class="help">此页显示发送时的排布，不跟随预排页的编辑。</p><div id="lb23SimBody"></div></section>
+<section class="panel pad next" id="lb23SimHeader" hidden><div class="row"><h2>独立 3D 模拟</h2><div class="tight"><button type="button" onclick="lb24Return()">返回预排</button><button type="button" class="btnlink" id="lb24Bridge" onclick="showBridge()" hidden>跨缝横摆（待核）</button><button class="primary" type="button" onclick="loadboxPrintSheet()">打印作业单</button><button type="button" onclick="csv()">导出配载表</button></div></div><p class="help">此页显示发送时的排布，不跟随预排页的编辑。</p><div id="lb23SimBody"></div></section>
 
 <section class="panel next" id="lbSimCanvas" hidden><div class="row group"><h2>柜内排布</h2><div class="tight tabs" id="views"><button data-view="iso">立体</button><button data-view="top">俯视</button><button data-view="side">侧视</button><button data-view="face">看单排</button><button onclick="resetView()">复位</button></div></div>
 <div class="vis"><canvas id="cv" aria-label="集装箱内布卷、纸箱和托盘位置"></canvas><div class="tag" id="direction"></div></div>
@@ -142,16 +149,31 @@
 </nav>
 <dialog id="mobileMenu"><h2>工作台工具</h2><div class="mobile-menu-grid next">
  <button onclick="$('mobileMenu').close();samples()">示例 / 新建</button>
- <button onclick="$('mobileMenu').close();$('file').click()">导入备份或方案</button>
+ <button onclick="$('mobileMenu').close();lb27OpenImport()">导入备份或方案</button>
  <button onclick="$('mobileMenu').close();savePlan()">保存当前方案</button>
  <button onclick="$('mobileMenu').close();csv()">导出配载表</button>
  <button onclick="$('mobileMenu').close();exportBackup()">导出完整备份</button>
  <button onclick="$('mobileMenu').close()">关闭</button>
  </div><p class="help">用完整备份在设备之间传递资料。离线版不会上传数据。</p></dialog>
-<dialog id="sample"><h2>载入方案</h2><p class="help">将替换当前清单。需要保留时，请先保存方案。</p><div class="add" style="flex-wrap:wrap"><button onclick="preset(0)">样例 纯面料</button><button onclick="preset(1)">样例 第 6、7 排夹缝演示</button><button onclick="preset(2)">新建（先选物料）</button><button onclick="$('sample').close()">取消</button></div></dialog>
+<dialog id="lb27ExportDialog" aria-labelledby="lb27ExportTitle"><h2 id="lb27ExportTitle">导出配载表</h2><p class="help">如果当前窗口不允许下载，直接复制整张表到 Excel。</p><div class="tight next lb27-buttons"><a id="lb27CsvDownload" class="lb27-download" download>下载 CSV</a><button type="button" onclick="lb27CopyExport()">复制到 Excel</button><button type="button" onclick="$('lb27ExportDialog').close()">关闭</button></div><p id="lb27ExportStatus" class="help" role="status"></p><label class="next">配载表内容<textarea id="lb27ExportText" rows="12" readonly spellcheck="false" aria-label="配载表内容，可全选复制"></textarea></label></dialog>
+<dialog id="sample" aria-labelledby="lb27ImportTitle">
+ <h2 id="lb27ImportTitle">示例 / 新建</h2>
+ <div class="lb27-drop next" id="lb27Drop">
+  <strong>把方案 JSON 文件拖到这里</strong>
+  <span class="sub">也支持装柜吧的完整备份。</span>
+  <button type="button" onclick="$('file').click()">选择文件</button>
+ </div>
+ <p class="help" id="lb27DropMessage" role="status"></p>
+ <div id="lb27Examples">
+  <p class="help">没文件也可以看示例，或从空白开始。</p>
+  <div class="add" style="flex-wrap:wrap"><button onclick="preset(0)">样例 纯面料</button><button onclick="preset(1)">样例 第 6、7 排夹缝演示</button><button onclick="preset(2)">新建（先选物料）</button></div>
+ </div>
+ <button type="button" class="next" onclick="$('sample').close()">取消</button>
+</dialog>
+<div id="lb27DropHint" hidden><span>松开，载入方案</span></div>
 <dialog id="paste"><h2>从 Excel 追加货物</h2><p class="help">每行一类，按下列列序复制，不含表头。可用制表符或逗号分隔，必须给出单件毛重。布卷最后一列为每卷米数，可省略。</p><p class="helpbox">卷，名称，卷数，包装长度，外径，毛重，米数<br>箱，名称，箱数，长，宽，高，毛重，限叠层数<br>托，名称，托数，长，宽，高，毛重，限叠层数（可省，默认 1）</p><textarea id="raw" rows="6" placeholder="卷,深灰色,320,158,30,24,70&#10;箱,尺码标,45,50,40,30,12,6"></textarea><p id="err" class="warn"></p><div class="row"><button onclick="$('paste').close()">取消</button><button class="primary" onclick="pasteIn()">追加并试算</button></div></dialog>
 <dialog id="actual"><h2>记录本柜实际装载</h2><p class="help">实装由现场填，模拟结果不当实绩。装完一种就能记：留空表示待登记，0 表示没装；同一日期、柜号和方案可续记。实装大于 0 的货物会把填写的规格存入常用档案。</p><div id="actualForm"></div><div class="tight next"><button onclick="$('actual').close()">取消</button><button class="primary" onclick="saveActual()">保存实装</button></div></dialog>
-<dialog id="recordHistory"><h2>实装台账</h2><div class="tight next"><button onclick="exportLedger()">导出实装 CSV</button><button onclick="exportBackup()">完整备份</button><button onclick="$('file').click()">导入备份</button><button onclick="$('recordHistory').close()">关闭</button></div><p class="help">实装记录包含当时的柜型、规格、模拟和实数；复用只开新计划，不改旧记录。</p><div id="recordList"></div></dialog>
+<dialog id="recordHistory"><h2>实装台账</h2><div class="tight next"><button onclick="exportLedger()">导出实装 CSV</button><button onclick="exportBackup()">完整备份</button><button onclick="$('recordHistory').close();lb27OpenImport()">导入备份</button><button onclick="$('recordHistory').close()">关闭</button></div><p class="help">实装记录包含当时的柜型、规格、模拟和实数；复用只开新计划，不改旧记录。</p><div id="recordList"></div></dialog>
 <dialog id="bridgeDialog"><h2>跨缝横摆 · 理论候选</h2><div id="bridgeDetail" class="next"></div><button class="next" onclick="$('bridgeDialog').close()">关闭</button></dialog>
 <dialog id="trialDialog"><h2>单品最大装量估算</h2><div id="trialResult" class="next"></div><button class="next" onclick="$('trialDialog').close()">关闭</button></dialog>
 <script>
@@ -474,7 +496,7 @@ function restoreBackup(d){
  if(!confirm('将合并备份里的档案和实装记录，不删除现有记录，并打开备份中的方案。继续？'))return;
  const merge=(a,b)=>[...new Map([...b,...a].map(x=>[x.id,x])).values()];
  db={profiles:merge(db.profiles,d.db.profiles),records:merge(db.records,d.db.records).sort((a,b)=>String(b.date).localeCompare(String(a.date)))};
- state=withLegacy(d.state);syncSavedProfiles();persistDb();refresh();
+ lb23Run=null;plan=null;state=withLegacy(d.state);syncSavedProfiles();persistDb();refresh();return true;
 }
 let playing=0,animEvery=85,viewLayer=0,showHull=true;
 function stopReplay(){if(playing){clearInterval(playing);playing=0;}if($('replay'))$('replay').textContent='▶ 播放'}
@@ -894,7 +916,7 @@ function controls(){
  $('dims').innerHTML='<div class="grid next">'+inp(t,'L','内长')+inp(t,'W','内宽')+inp(t,'H','内高')+inp(t,'dw','门洞宽')+inp(t,'dh','门洞高')+'<div class="w2">'+inp(t,'limit','货重上限 kg')+'</div></div>';
 }
 function refresh(){controls();update()}
-function samples(){$('sample').showModal()}
+function samples(){lb27OpenImport(true)}
 function preset(i){$('sample').close();if(i===2){lb24New();return;}state={...start(i),groupMode:'off',anchorChoice:'yes',boxModeChoice:'gap'};view='iso';refresh()}
 function add(k){
  if(!Object.hasOwn(lbCargoTypes,k))return;
@@ -2246,10 +2268,93 @@ function download(name,body,type){
  direct();
 }
 function savePlan(){if(!valid(lb23Active()))download('配柜方案.json',JSON.stringify(state,null,2),'application/json')}
-$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let t=JSON.parse(await f.text());if(t?.schema==='rollworkbench-2'){restoreBackup(t);return}if(valid(t))throw Error();state=withLegacy(t);refresh()}catch{alert('请打开由本工具保存的有效 JSON 方案。')}e.target.value=''};
 function pasteIn(){let data=[],lines=$('raw').value.trim().split(/\r?\n/);for(let [i,s] of lines.entries()){let [k,name,n,l,w,u,v,j]=s.split(/[\t,，]/).map(x=>x.trim());k=({roll:'卷',carton:'箱',box:'箱',pallet:'托'})[k.toLowerCase()]??k;let a=k==='卷'?{...roll(),name,n:+n,l:+l,d:+w,kg:+u,m:+v||0}:k==='箱'?{...box(),name,n:+n,l:+l,w:+w,h:+u,kg:+v,stack:+j}:['托','托盘'].includes(k)?{...pallet(),name,n:+n,l:+l,w:+w,h:+u,kg:+v,stack:j?+j:1}:null;if(!a||valid({...state,items:[a]})||(k==='卷'&&v&&!Number.isFinite(+v))){$('err').textContent='第 '+(i+1)+' 行格式或尺寸错误，请对照上方列序。';return}data.push(a)}
  if(state.items.length+data.length>60){$('err').textContent='最多 60 种货物。';return}state.items.push(...data);$('raw').value='';$('err').textContent='';$('paste').close();refresh()}
-function csv(){if(!plan)return alert('请先试算当前清单。');const v=spaceEstimate(state,plan);let m=[['柜内体积 m³','装货估算 m³','体积利用率'],[+v.container.toFixed(3),+v.loaded.toFixed(3),fmt(v.rate,1)+'%'],[],['品名','单位','装柜要求','需求','装入','余货','装入米数','装入毛重kg','装货估算 m³'],...plan.arr.map(a=>[a.name,unitOf(a),a.required?'必须装足':'可以减量',a.n,loaded(a),a.left,a.type==='r'&&a.m?+(loaded(a)*a.m).toFixed(2):'',+(loaded(a)*a.kg).toFixed(2),+((v.by.get(a.id)??0).toFixed(3))]),[],['序号','品名','区域','方向','距柜头cm','距侧壁cm','离地cm','占长cm','占宽cm','占高cm','单件kg'],...plan.pieces.map((p,i)=>[i+1,p.a.name,plan.groups[p.g].label,{x:'纵摆',y:'横摆',z:'立摆',b:p.a.type==='p'?'托盘':'纸箱'}[p.dir],...[p.x,p.y,p.z,p.dx,p.dy,p.dz,p.a.kg].map(x=>+x.toFixed(3))])];download('配载明细.csv','\ufeff'+m.map(r=>r.map(v=>'"'+(typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'":"")+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+let lb27CsvURL=null;
+function lb27ExportRows(t,p){
+ const v=spaceEstimate(t,p), L=lb23Text;
+ const titles=row=>row.map(L);
+ const direction=q=>q.boxDirection?lb26Modes[q.boxDirection]:({x:'纵摆',y:'横摆',z:'立摆',b:q.a.type==='p'?'托盘':'纸箱'})[q.dir]??'';
+ return [
+  titles(['柜内体积 m³','装货估算 m³','体积利用率']),
+  [+v.container.toFixed(3),+v.loaded.toFixed(3),fmt(v.rate,1)+'%'],[],
+  titles(['品名','单位','装柜要求','需求','装入','余货','装入米数','装入毛重kg','装货估算 m³']),
+  ...p.arr.filter(a=>a.n>0).map(a=>[lb24DisplayName(a),L(unitOf(a)),L(a.required?'必须装足':'可以减量'),a.n,loaded(a),a.left,a.type==='r'&&a.m?+(loaded(a)*a.m).toFixed(2):'',+(loaded(a)*a.kg).toFixed(2),+((v.by.get(a.id)??0).toFixed(3))]),[],
+  titles(['序号','品名','区域','方向','距柜头cm','距侧壁cm','离地cm','占长cm','占宽cm','占高cm','单件kg']),
+  ...p.pieces.map((q,i)=>[i+1,lb24DisplayName(q.a),L(p.groups[q.g]?.label??''),L(direction(q)),...[q.x,q.y,q.z,q.dx,q.dy,q.dz,q.a.kg].map(x=>+x.toFixed(3))])
+ ];
+}
+function lb27ExcelCell(v){
+ return typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'"+v:v;
+}
+function csv(){
+ if(!plan)return alert('请先试算当前清单。');
+ const rows=lb27ExportRows(lb23Run?.state??state,plan);
+ const toCsv=v=>'"'+String(lb27ExcelCell(v)).replaceAll('"','""')+'"';
+ const content='\ufeff'+rows.map(r=>r.map(toCsv).join(',')).join('\r\n');
+ const paste=rows.map(r=>r.map(v=>String(lb27ExcelCell(v)).replace(/[\r\n\t]+/g,' ')).join('\t')).join('\n');
+ const box=$('lb27ExportText'), link=$('lb27CsvDownload');
+ if(lb27CsvURL)URL.revokeObjectURL(lb27CsvURL);
+ lb27CsvURL=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));
+ link.href=lb27CsvURL;link.download=lb23Text('配载明细')+'.csv';
+ box.value=paste;$('lb27ExportStatus').textContent='';
+ if(!$('lb27ExportDialog').open)$('lb27ExportDialog').showModal();
+}
+async function lb27CopyExport(){
+ const txt=$('lb27ExportText'), status=$('lb27ExportStatus');
+ try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(txt.value);status.textContent='已复制。打开 Excel 粘贴即可。';}
+ catch{txt.focus();txt.select();status.textContent='已选中表格，请按 Ctrl+C（Mac 用 ⌘C）复制，再粘贴到 Excel。';}
+}
+function lb27OpenImport(withSamples=false){
+ const dialog=$('sample');
+ $('lb27Examples').hidden=!withSamples;
+ $('lb27ImportTitle').textContent=withSamples?'示例 / 新建':'载入方案';
+ $('lb27DropMessage').textContent='';
+ if(!dialog.open)dialog.showModal();
+}
+function lb27ImportMsg(message){
+ $('lb27DropMessage').textContent=message;
+ $('lb27ImportStatus').textContent=message;
+}
+async function lb27ReadFile(file){
+ if(!file||lb23IsSim)return;
+ if(!/\.json$/i.test(file.name)){lb27ImportMsg('请选择或拖入装柜吧保存的 JSON 方案或备份。');return;}
+ if(file.size>25*1024*1024){lb27ImportMsg('文件超过 25 MB，无法导入。');return;}
+ try{
+  const t=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+  if(t?.schema==='rollworkbench-2'){
+   if(!restoreBackup(t))return;
+  }else{
+   if(valid(t))throw Error();
+   if(lb24Keep()&&state.kind&&!valid(lb23Active()))lb24Previous=structuredClone(state);
+   lb23Run=null;plan=null;
+   $('lb23ResultBody').replaceChildren();
+   const info=document.createElement('p');info.className='help';info.textContent='填好柜型和物料后，点击「试算」查看排入和余货。';
+   $('lb23ResultBody').append(info);
+   lb24Resume(t);
+  }
+  if($('sample').open)$('sample').close();
+  lb27ImportMsg('方案已载入，可以开始试算。');
+  if(smallScreen.matches)mobileTab('edit');
+ }catch{lb27ImportMsg('不是有效的装柜吧方案或备份，当前清单没有改动。');}
+}
+function lb27EnableDrop(){
+ if(lb23IsSim)return;
+ $('file').onchange=e=>{const f=e.target.files?.[0];e.target.value='';if(f)lb27ReadFile(f);};
+ let depth=0;
+ const files=e=>Array.from(e.dataTransfer?.types??[]).includes('Files');
+ const hint=$('lb27DropHint'), area=$('lb27Drop');
+ const paint=on=>{hint.hidden=!on||$('sample').open;area.classList.toggle('dragging',on);};
+ window.addEventListener('dragenter',e=>{if(files(e)){e.preventDefault();depth++;paint(true);}});
+ window.addEventListener('dragover',e=>{if(files(e)){e.preventDefault();e.dataTransfer.dropEffect='copy';}});
+ window.addEventListener('dragleave',e=>{if(files(e)){depth=Math.max(0,depth-1);if(!depth)paint(false);}});
+ window.addEventListener('drop',e=>{
+  if(!files(e)&&!e.dataTransfer?.files?.length)return;
+  e.preventDefault();depth=0;paint(false);
+  if(e.dataTransfer.files.length===1)lb27ReadFile(e.dataTransfer.files[0]);
+  else lb27ImportMsg('一次拖入一个 JSON 文件。');
+ });
+}
 
 const cv=$('cv'),ctx=cv.getContext('2d');let chips='',drag=null;
 function resetView(){gapFocus=false;yaw=.48;pitch=.43;zoom=1;view='iso';sel=-1;draw()}
@@ -2341,7 +2446,7 @@ window.addEventListener('loadbox-language-change',()=>{
  if(lb23Run){const stale=lb23Run.key!==lb23Key();lb23RenderSummary(lb23Run.state,lb23Run.plan,$('lb23ResultBody'));if(!stale)lb23ExtraControls();}
  for(const [i,a] of state.items.entries()){const f=$('lbCargoItem_'+i)?.querySelector('[data-key="name"]');if(f&&a.name)f.value=lb24DisplayName(a);}
 });
-window.addEventListener('resize',draw);$('lb23PrivacyNote').textContent=lb23Offline?'排布在本机计算。此离线版不联网，不上传方案或记录。':'排布在本机计算；只有开启同步后，方案、规格和记录才会同步到私人资料库。';lb23Start();
+window.addEventListener('resize',draw);$('lb23PrivacyNote').textContent=lb23Offline?'排布在本机计算。此离线版不联网，不上传方案或记录。':'排布在本机计算；只有开启同步后，方案、规格和记录才会同步到私人资料库。';lb23Start();lb27EnableDrop();
 </script>
 <script>
 /* LoadBox v1.20: native, standalone A4 loading instruction sheet. */
@@ -2640,7 +2745,39 @@ window.addEventListener('resize',draw);$('lb23PrivacyNote').textContent=lb23Offl
 </script>
 <script>
 (()=>{
-const pairs=`纸箱竖摆（原长沿柜长）|Carton lengthwise (original length along container)
+const pairs=`如果当前窗口不允许下载，直接复制整张表到 Excel。|If this window blocks downloads, copy the table directly into Excel.
+下载 CSV|Download CSV
+复制到 Excel|Copy for Excel
+已复制。打开 Excel 粘贴即可。|Copied. Open Excel and paste.
+已选中表格，请按 Ctrl+C（Mac 用 ⌘C）复制，再粘贴到 Excel。|The table is selected. Press Ctrl+C (⌘C on Mac), then paste into Excel.
+配载表内容|Loading table content
+配载表内容，可全选复制|Loading table content. Select all or copy.
+配载明细|Loading details
+把方案 JSON 文件拖到这里|Drop a plan JSON file here
+也支持装柜吧的完整备份。|Full LoadBox backups also work.
+选择文件|Choose file
+没文件也可以看示例，或从空白开始。|No file? Open an example or start blank.
+松开，载入方案|Drop to load your plan
+请选择或拖入装柜吧保存的 JSON 方案或备份。|Choose or drop a JSON plan or backup saved by LoadBox.
+文件超过 25 MB，无法导入。|This file is over 25 MB and cannot be imported.
+方案已载入，可以开始试算。|Plan loaded. You can calculate the layout now.
+不是有效的装柜吧方案或备份，当前清单没有改动。|Not a valid LoadBox plan or backup. Your current cargo list was not changed.
+一次拖入一个 JSON 文件。|Drop one JSON file at a time.
+柜内体积 m³|Interior volume (m³)
+柜头起点 cm|Front offset (cm)
+柜型|Container type
+装货估算 m³|Estimated loaded volume (m³)
+装入米数|Loaded length (m)
+单位|Unit
+方向|Orientation
+距柜头cm|Distance from nose (cm)
+距侧壁cm|Distance from side (cm)
+离地cm|Height above floor (cm)
+占长cm|Length occupied (cm)
+占宽cm|Width occupied (cm)
+占高cm|Height occupied (cm)
+单件kg|Unit weight (kg)
+纸箱竖摆（原长沿柜长）|Carton lengthwise (original length along container)
 纸箱横摆（原长沿柜宽）|Carton crosswise (original length across container)
 纸箱立摆（原长做高度）|Carton upright (original length becomes height)
 立摆默认只试一层；选允许前请确认箱体和内装物能立放。|Upright cartons are tested in a single layer. Confirm that the carton and its contents can stand upright before enabling it.
