@@ -1,8 +1,8 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#112e41"><meta name="description" content="在手机和电脑上预排面料、辅料箱与托盘，查看箱柜利用率并保存实装记录。"><title>装柜工作台 · 手机网页</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#112e41"><meta name="description" content="在手机和电脑上预排面料、辅料箱与托盘，查看箱柜利用率并保存实装记录。"><title>装柜吧 · LoadBox</title><style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#182f42;background:#f0f4f7;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit;border:1px solid #d1dce4;background:white;border-radius:7px;padding:7px 11px;max-width:100%;min-width:0}button{cursor:pointer;font-weight:550;white-space:nowrap;font-size:14px}button:hover{border-color:#12877e;color:#04625f}button.active,.primary{background:#116e69;color:white;border-color:#116e69}header,.row,.tools,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row,header{justify-content:space-between}header{background:#112e41;color:white;padding:15px 3%}header button,header select{background:#1e4055;color:white;border-color:#416176}header button:hover{color:white;background:#32586d}header .primary{background:#9aefda;color:#103846}h1,h2,h3,p{margin:0}h1{font-size:20px;letter-spacing:1px}h2{font-size:17px}small,.muted{color:#577082;font-size:13px}.logo{width:35px;height:35px;color:#86ead4}main{max-width:1640px;margin:18px auto;padding:0 2.1%;display:grid;grid-template-columns:minmax(310px,350px) minmax(0,1fr);gap:16px}.panel{background:white;border:1px solid #dce5eb;border-radius:13px;overflow:hidden;box-shadow:0 2px 4px #16445904}.pad{padding:16px}.next{margin-top:14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.grid label{display:block;color:#4e6676;font-size:13px}.grid input,.grid select{margin-top:4px;width:100%;font-size:15px;color:#163147;padding:6px 8px}input:focus,select:focus,button:focus-visible{outline:2px solid #66c3bc;outline-offset:1px}input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}.item{border-top:1px solid #e1e9ed;margin-top:14px;padding-top:13px}.name{border:0;background:#f4f7f9;flex:1;font-weight:650;padding:5px 9px;width:100px}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:middle;margin-right:5px}.sub{color:#476675;font-size:13px;padding-top:8px}.add{display:flex;gap:10px;margin:15px 0 3px}.add button{flex:1;border:1px dashed #85b4b6;color:#126963;background:#f3fbfa}.del{padding:1px 6px;border:0;background:transparent;font-weight:400;font-size:19px;color:#577082}.tight{gap:5px;display:flex;align-items:center;flex-wrap:wrap}.tight button{padding:5px 9px}.metric{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:17px 0}.metric.volumetric{grid-template-columns:repeat(3,minmax(0,1fr))}.metric.volumetric strong{font-size:clamp(18px,2.1vw,28px)}.metric div{padding:0 18px;border-left:1px solid #dfebee}.metric div:first-child{border:none}.metric strong{font-size:clamp(21px,2vw,30px);font-weight:650;display:block;line-height:1.45;white-space:nowrap}.metric span{color:#557080;font-size:14px}.good{color:#067369}.warn{color:#b0540b}.vis{position:relative;background:radial-gradient(ellipse at 50% 50%,#fff,#f1f6f9);border-block:1px solid #e2ebf0}canvas{display:block;width:100%;height:clamp(305px,27vw,435px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.tag{position:absolute;top:12px;left:15px;pointer-events:none;font-size:13px;color:#536f80}.slider{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}.slider input{flex:1;min-width:90px;accent-color:#117770;padding:0}.chips{display:flex;gap:6px;overflow:auto;padding:0 16px 13px}.chips button{font-size:13px;flex:1;padding:6px 9px}.chips b{display:block;font-size:16px}summary{cursor:pointer;font-weight:650}details p,.help{font-size:14px;color:#4e6778;margin-top:8px}.notice{background:#fff5e5;color:#87420b;padding:10px 15px;font-size:14px}.helpbox{background:#ecf7f6;color:#20605e;padding:11px 14px;border-radius:8px;font-size:14px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #e4eaee}th{background:#f2f6f8;color:#587181;font-weight:500}td:first-child,th:first-child{text-align:left}td:first-child{white-space:normal;word-break:break-word;min-width:110px}.scroll{overflow:auto}.helper{font-size:13px;color:#537080;padding:9px 15px}.legal{font-size:13px;color:#547185;margin:14px 0}.line{height:1px;background:#e0e9ed;margin:14px 0}.w2{grid-column:span 2}.wide{grid-column:1/-1}a{color:#086761}input[type=checkbox]{accent-color:#16746e}#alert:empty{display:none}#alert{background:#fff1dd;padding:12px;margin-bottom:12px;border-radius:8px;color:#984502}#flow{font-size:14px}#key{display:flex;gap:10px;flex-wrap:wrap;padding:8px 15px;color:#4a6579;font-size:13px;overflow-wrap:anywhere}.profile-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;margin-bottom:5px}.profile-pick select{width:100%}#profileStatus:empty{display:none}.rulecap{display:block;color:#577082;font-size:12px;margin-top:2px}.rulecap[hidden]{display:none}.grid input:disabled{background:#f0f4f7;color:#577082}.btnlink{border:0;color:#13746e;padding:4px;background:none}#status{font-size:13px;color:#b4dedf}.calc{min-width:0}.group{padding:12px 15px}.tip{font-size:13px;color:#567483}dialog{border:0;border-radius:15px;width:min(570px,95vw);padding:22px;color:#15374c}dialog::backdrop{background:#0f293e70}.record{padding:12px 0;border-bottom:1px solid #dce5eb}dialog{max-height:90vh}.actualInput{max-width:110px}.slider #layerNo{min-width:0}.slider label{white-space:nowrap}textarea{width:100%;padding:8px;border:1px solid #bccdd8;border-radius:8px;resize:vertical;font:14px/1.6 monospace}
 @media(max-width:1020px){main{grid-template-columns:294px minmax(0,1fr);padding:0 1%;gap:10px}.metric div{padding:0 9px}.metric span{font-size:13px}.pad{padding:12px}.metric strong{font-size:21px}}@media(max-width:780px){main{display:flex;flex-direction:column;margin-top:10px;padding:0 10px}.calc{order:-1}.metric{grid-template-columns:1fr 1fr;gap:9px}.metric div:nth-child(3){border:0}canvas{height:275px}header button{padding:5px 7px}.mob{display:inline-block!important}.tools{gap:6px}.row{gap:6px}.chips button{padding:5px 8px}}@media print{header button,.add,.del,.slider input,.tabs,#status,dialog,.mob{display:none!important}main{display:block}.panel{break-inside:avoid}.calc{display:block}canvas{height:300px}aside{break-after:page}}
 
-.phone-only{display:none}
+.phone-only{display:none}.language-switch{display:flex;align-items:center;gap:3px;border:1px solid #416176;border-radius:8px;padding:2px}.language-switch button{min-width:38px;padding:4px 6px;border:0}.language-switch button[aria-pressed="true"]{background:#9aefda;color:#103846}@media(max-width:780px){header h1{font-size:16px!important}.language-switch button{min-width:32px;padding:3px 4px}.language-switch{margin-left:auto}}
 .mobile-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .mobile-menu-grid button{white-space:normal;min-height:44px}
 :focus-visible{outline:2px solid #2d9c91;outline-offset:2px}
@@ -20,7 +20,7 @@
  .intro strong{font-size:19px}.intro p{font-size:14px;padding-top:3px}
  #mobileValidation:not([hidden]){background:#fff1dd;color:#87420b;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:14px}
  #mobileValidation[hidden]{display:none}
- .phone-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:20;gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce5eb;box-shadow:0 -4px 16px #12334512}
+ .phone-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:20;gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce5eb;box-shadow:0 -4px 16px #12334512}
  .phone-nav button{border-radius:10px;min-height:49px;font-size:15px}
  .phone-nav button[aria-pressed="true"]{color:white;background:#116e69;border-color:#116e69}
  #edit .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -46,13 +46,13 @@
 }
 @media print{.phone-only{display:none!important}body #edit,body .calc{display:block!important}}
 </style>
-<header><div class="tools"><svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10L18 2l15 8v16l-15 8-15-8zM3 10l15 8 15-8M18 18v16M8 14v12m5-9v11m10-11v11m5-14v12"/></svg><h1>装柜工作台</h1><span style="color:#adced6" id="headerKind">40HQ</span><span style="color:#adced6">v1.17 · 网页</span></div>
-<div class="tools desk-tools"><span id="status"></span><button onclick="syncUI()">同步</button><button onclick="samples()">示例 / 新建</button><button onclick="$('file').click()">打开方案</button><input id="file" type="file" accept=".json" hidden><button onclick="savePlan()">保存方案</button><button onclick="showRecords()">实装台账</button><button class="primary" onclick="csv()">导出配载表</button></div><button class="phone-only" onclick="$('mobileMenu').showModal()">工具</button></header>
+<header><div class="tools"><svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10L18 2l15 8v16l-15 8-15-8zM3 10l15 8 15-8M18 18v16M8 14v12m5-9v11m10-11v11m5-14v12"/></svg><h1>装柜吧 · LoadBox</h1><span style="color:#adced6" id="headerKind">40HQ</span><span style="color:#adced6">v1.18 · 离线版</span></div>
+<div class="tools desk-tools"><span id="status"></span><button onclick="samples()">示例 / 新建</button><button onclick="$('file').click()">打开方案</button><input id="file" type="file" accept=".json" hidden><button onclick="savePlan()">保存方案</button><button onclick="showRecords()">实装台账</button><button class="primary" onclick="csv()">导出配载表</button></div><div class="language-switch" data-user-text role="group" aria-label="Language"><button type="button" data-language="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" aria-pressed="false">EN</button></div><button class="phone-only" onclick="$('mobileMenu').showModal()">工具</button></header>
 <main><aside id="edit"><div class="phone-only intro"><strong>录入本柜货物</strong><p>先选柜型，再填包装尺寸。填好后点底部「看排布」。</p></div><div id="mobileValidation" class="phone-only" role="status" hidden></div><section class="panel pad"><div class="row"><h2>货物清单</h2><button class="btnlink" onclick="$('paste').showModal()">从 Excel 粘贴</button></div>
 <div class="tight next" id="containerChoice"></div><details class="next" id="commonProfiles" open><summary>常用规格</summary><div class="next" id="profileChoice"></div><div class="sub good" id="profileStatus" role="status"></div></details><div class="muted">包装外尺寸用 cm，重量用 kg，同尺寸布卷共用排位。每种物料可设为「必须装足」或「可以减量」，需求不改，未装的记余货。数字框留空按 0 处理，可直接输入。电脑版用 ↑ ↓ ← → 切换输入格。</div><div id="items"></div><div class="add"><button onclick="add('r')">＋ 面料卷</button><button onclick="add('b')">＋ 辅料箱</button><button onclick="add('p')">＋ 托盘</button></div></section>
 <details class="panel pad next" id="packingRules" open><summary>装柜规则</summary><div id="options"></div></details>
-<details class="panel pad next" id="detailedDims"><summary>柜内尺寸、门洞与载重</summary><div id="dims"></div><p>预设取自 <a href="https://www.maersk.com/~/media_sc9/maersk/local-information/files/europe/italy/export/equipment-flyer.pdf#page=2" rel="noopener" target="_blank">Maersk 干货柜规格</a>，仅供预算。实际以柜体铭牌、柜门实测和线路限重为准。门洞校验是单件静态尺寸检查，不验证进柜转弯、受力或绑扎。</p></details>
-<details class="panel pad next"><summary>计算依据与限制</summary><p>纵摆时包装长和占位直径相同的货物按首次出现顺序合并排布，底层取柜宽可放卷数，次层少一卷，按圆心高度差 0.866 倍直径交错。最后一排可贴柜门。不同规格的零头可能各占一排，可调整顺序。点击单品试满可单独测出该品种整柜容量，不改变清单。</p><p>横摆以整列平码，余下两块地面可立摆，立卷上方不叠加。辅料箱按同规格成垛，可水平转向；可选先试填末排前的空隙，也可划柜头独立区。试算会保留无法装入的货物，不保证最优解。</p><p>纸箱排布基于 <a target="_blank" href="https://github.com/hawchou1995/container-loader" rel="noopener">ContainerLoader</a> 的 MIT 开源算法。数据仅在本机处理。</p></details></aside>
+<details class="panel pad next" id="detailedDims"><summary>柜内尺寸、门洞与载重</summary><div id="dims"></div><p>预设取自 <span>Maersk 干货柜规格</span>，仅供预算。实际以柜体铭牌、柜门实测和线路限重为准。门洞校验是单件静态尺寸检查，不验证进柜转弯、受力或绑扎。</p></details>
+<details class="panel pad next"><summary>计算依据与限制</summary><p>纵摆时包装长和占位直径相同的货物按首次出现顺序合并排布，底层取柜宽可放卷数，次层少一卷，按圆心高度差 0.866 倍直径交错。最后一排可贴柜门。不同规格的零头可能各占一排，可调整顺序。点击单品试满可单独测出该品种整柜容量，不改变清单。</p><p>横摆以整列平码，余下两块地面可立摆，立卷上方不叠加。辅料箱按同规格成垛，可水平转向；可选先试填末排前的空隙，也可划柜头独立区。试算会保留无法装入的货物，不保证最优解。</p><p>纸箱排布基于 <span>ContainerLoader</span> 的 MIT 开源算法。数据仅在本机处理。</p></details></aside>
 <div class="calc"><div class="phone-only intro"><strong>装柜预排</strong><p>先看装入量和体积利用率，再看每一区怎么摆。</p></div><div id="alert"></div><section class="panel metric" id="stats"></section><section class="panel next" aria-label="体积估算"><div class="metric volumetric" id="volumeStats"></div><div class="helper" id="volumeNote"></div></section>
 <section class="panel pad next" id="recommend" aria-live="polite"><div class="row"><h2>推荐排布</h2><button onclick="copyRecommendation()" id="copyRec">复制排布单</button></div><div id="recLead" class="next"></div><div id="recMethod" class="help"></div><div id="recSequence" class="scroll next"></div></section>
 <section class="panel next"><div class="row group"><h2>柜内排布</h2><div class="tight tabs" id="views"><button data-view="iso">立体</button><button data-view="top">俯视</button><button data-view="side">侧视</button><button data-view="face">看单排</button><button onclick="resetView()">复位</button></div></div>
@@ -61,13 +61,12 @@
 <div class="row next"><h2>分货物配载结果</h2><div class="tight"><button class="mob" style="display:none" onclick="mobileTab('edit')">编辑货物</button><button onclick="carry()">余货转下一柜</button><button class="primary" onclick="beginRecord()">记实装</button></div></div>
 <section class="panel next"><div class="scroll" id="out"></div><div id="compare" class="helper"></div></section>
 <details class="panel pad next" open><summary>分区与装柜顺序</summary><div class="scroll" id="zones"></div><p>点选图下的排号查看截面，拖动进度条可逐件检查。估算结果须结合包装变形、可达性和现场承载条件复核。</p></details>
-<div class="legal">方案、规格档案和实装记录保存在当前浏览器。未开启同步时，手机和电脑各自保存。可在「实装台账」导出完整备份，或在「同步」里连接私人资料库。装载回放展示排入顺序，不验证现场进柜路径。</div></div></main>
+<div class="legal">方案、规格档案和实装记录保存在当前浏览器。本版本不联网，不会上传业务数据；可在「实装台账」导出完整备份，再在其他设备导入。装载回放展示排入顺序，不验证现场进柜路径。</div></div></main>
 <nav class="phone-only phone-nav" aria-label="工作台导航">
  <button data-phone-tab="edit" aria-pressed="true" onclick="mobileTab('edit')">录入</button>
  <button data-phone-tab="calc" aria-pressed="false" onclick="mobileTab('calc')">看排布</button>
- <button onclick="showRecords()">实装台账</button><button onclick="syncUI()">同步</button>
+ <button onclick="showRecords()">实装台账</button>
 </nav>
-<dialog id="syncDialog"><h2>私人资料库</h2><p id="syncStatus" class="help" aria-live="polite"></p><div id="syncContent"></div><button class="next" onclick="$('syncDialog').close()">关闭</button></dialog>
 <dialog id="mobileMenu"><h2>工作台工具</h2><div class="mobile-menu-grid next">
  <button onclick="$('mobileMenu').close();samples()">示例 / 新建</button>
  <button onclick="$('mobileMenu').close();$('file').click()">导入备份或方案</button>
@@ -75,10 +74,10 @@
  <button onclick="$('mobileMenu').close();csv()">导出配载表</button>
  <button onclick="$('mobileMenu').close();exportBackup()">导出完整备份</button>
  <button onclick="$('mobileMenu').close()">关闭</button>
- </div><p class="help">需要时可用完整备份换设备；只有主动开启私人同步，资料才会上传。</p></dialog>
+ </div><p class="help">用完整备份在设备之间传递资料。离线版不会上传数据。</p></dialog>
 <dialog id="sample"><h2>载入方案</h2><p class="help">将替换当前清单。需要保留时，请先保存方案。</p><div class="add" style="flex-wrap:wrap"><button onclick="preset(0)">样例 纯面料</button><button onclick="preset(1)">样例 第 6、7 排夹缝演示</button><button onclick="preset(3)">三类空模板</button><button onclick="preset(2)">空白清单</button><button onclick="$('sample').close()">取消</button></div></dialog>
 <dialog id="paste"><h2>从 Excel 追加货物</h2><p class="help">每行一类，按下列列序复制，不含表头。可用制表符或逗号分隔，必须给出单件毛重。布卷最后一列为每卷米数，可省略。</p><p class="helpbox">卷，名称，卷数，包装长度，外径，毛重，米数<br>箱，名称，箱数，长，宽，高，毛重，限叠层数<br>托，名称，托数，长，宽，高，毛重，限叠层数（可省，默认 1）</p><textarea id="raw" rows="6" placeholder="卷,深灰色,320,158,30,24,70&#10;箱,尺码标,45,50,40,30,12,6"></textarea><p id="err" class="warn"></p><div class="row"><button onclick="$('paste').close()">取消</button><button class="primary" onclick="pasteIn()">追加并试算</button></div></dialog>
-<dialog id="actual"><h2>记录本柜实际装载</h2><p class="help">实装由现场填，模拟结果不当实绩。装完一种就能记：留空表示待登记，0 表示没装；同一日期、柜号和方案可续记。实装大于 0 的货物会把填写的规格同步到常用档案。</p><div id="actualForm"></div><div class="tight next"><button onclick="$('actual').close()">取消</button><button class="primary" onclick="saveActual()">保存实装</button></div></dialog>
+<dialog id="actual"><h2>记录本柜实际装载</h2><p class="help">实装由现场填，模拟结果不当实绩。装完一种就能记：留空表示待登记，0 表示没装；同一日期、柜号和方案可续记。实装大于 0 的货物会把填写的规格存入常用档案。</p><div id="actualForm"></div><div class="tight next"><button onclick="$('actual').close()">取消</button><button class="primary" onclick="saveActual()">保存实装</button></div></dialog>
 <dialog id="recordHistory"><h2>实装台账</h2><div class="tight next"><button onclick="exportLedger()">导出实装 CSV</button><button onclick="exportBackup()">完整备份</button><button onclick="$('file').click()">导入备份</button><button onclick="$('recordHistory').close()">关闭</button></div><p class="help">实装记录包含当时的柜型、规格、模拟和实数；复用只开新计划，不改旧记录。</p><div id="recordList"></div></dialog>
 <dialog id="bridgeDialog"><h2>跨缝横摆 · 理论候选</h2><div id="bridgeDetail" class="next"></div><button class="next" onclick="$('bridgeDialog').close()">关闭</button></dialog>
 <dialog id="trialDialog"><h2>单品最大装量估算</h2><div id="trialResult" class="next"></div><button class="next" onclick="$('trialDialog').close()">关闭</button></dialog>
@@ -269,7 +268,7 @@ const v2db='roll-plan-materials-and-records-v2';
 const freshDb=()=>({profiles:[],records:[]});
 let db=freshDb();
 try{const v=JSON.parse(localStorage.getItem(v2db));if(v&&Array.isArray(v.profiles)&&Array.isArray(v.records))db=v;}catch{}
-function persistDb(){try{localStorage.setItem(v2db,JSON.stringify(db));window.syncSchedule?.();return true}catch{alert('浏览器未允许持久保存或空间已满。请现在导出备份，关闭页面后可能丢失。');return false}}
+function persistDb(){try{localStorage.setItem(v2db,JSON.stringify(db));return true}catch{alert('浏览器未允许持久保存或空间已满。请现在导出备份，关闭页面后可能丢失。');return false}}
 function num(n){return Number.isFinite(+n)?+n:0}
 function spec(t){const def=fleet[t.kind]||fleet['40HQ'];return {dw:t.dw??Math.min(t.W,def[3]),dh:t.dh??Math.min(t.H,def[4])}}
 function withLegacy(t){const k=t.kind||(t.L===1203.2&&t.W===235&&t.H===270?'40HQ':'custom');return {kind:k, ...t, ...spec({...t,kind:k}),items:t.items.map(a=>({...a,stack:a.type==='r'&&/^样例\s+起绒布(?:$|[\s·])/.test(a.name)?Math.min(11,a.stack??11):a.stack??60}))}}
@@ -389,7 +388,7 @@ function exportLedger(){const quote=x=>'"'+String(x??'').replace(/^(?=\s*[=+@-])
  for(const r of db.records)for(const a of r.lines)rows.push([r.date,r.ref,r.state.kind,a.name,unitOf(a),a.planned,a.actual,a.actual==null?'':a.actual-a.planned,r.weight,r.notes]);
  download('实装台账.csv','\ufeff'+rows.map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8');
 }
-function exportBackup(){download('装柜工作台备份.json',JSON.stringify({schema:'rollworkbench-2',state,db},null,2),'application/json')}
+function exportBackup(){download('装柜吧备份.json',JSON.stringify({schema:'rollworkbench-2',state,db},null,2),'application/json')}
 function restoreBackup(d){
  if(!d||d.schema!=='rollworkbench-2'||valid(d.state)||!Array.isArray(d.db?.profiles)||!Array.isArray(d.db?.records)||d.db.profiles.length>1000||d.db.records.length>10000)throw Error();
  if(!d.db.profiles.every(x=>x&&typeof x.id==='string'&&profileKind[x.data?.type]&&!valid({...d.state,items:[{...x.data,n:1}]})))throw Error();
@@ -803,7 +802,7 @@ function gapSummary(p){
  panel.innerHTML='<div class="row"><b>'+esc(p.gapLabel)+'：长 '+fmt(p.gap,1)+' × 宽 '+fmt(W,1)+' cm</b><button onclick="focusGap()">俯视夹缝</button></div><div class="sub">'+list+'</div>';
 }
 function table(h,body){return '<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
-const dot=a=>'<i class="dot" style="background:'+a.c+'"></i>'+esc(a.name);
+const dot=a=>'<i class="dot" style="background:'+a.c+'"></i><span data-user-text>'+esc(a.name)+'</span>';
 const loaded=a=>a.n-a.left;
 const zoneName={head:'柜头',mid:'柜中',tail:'柜尾'};
 function palletStrip(t,a,space,weight){
@@ -1309,7 +1308,7 @@ function renderRecommendation(p){
 }
 async function copyRecommendation(){
  if(!recCopy)return;
- try{await navigator.clipboard.writeText(recCopy);$('copyRec').textContent='已复制';setTimeout(()=>$('copyRec').textContent='复制排布单',1200);}
+ try{await navigator.clipboard.writeText(window.loadboxText?.(recCopy)??recCopy);$('copyRec').textContent='已复制';setTimeout(()=>$('copyRec').textContent='复制排布单',1200);}
  catch{download('推荐排布单.txt',recCopy,'text/plain;charset=utf-8');}
 }
 function spaceEstimate(t,p){
@@ -1334,7 +1333,7 @@ function update(){
  let msg=valid(state);$('alert').textContent=msg;const hint=$('mobileValidation');hint.textContent=msg;hint.hidden=!msg;
  if(msg){plan=null;renderVolumes(null);$('gapPanel').hidden=true;$('recommend').hidden=true;$('stats').innerHTML='<div>请检查输入</div>';for(let k of ['parts','key','flow','zones','out','compare','prog','direction'])$(k).innerHTML='';$('progress').max=0;$('status').textContent='待修正';document.querySelectorAll('[id^=row]').forEach(x=>x.textContent='');draw();return}
  let p=plan=recommendPlan(state);renderVolumes(p);syncRuleInputs(p);gapSummary(p);renderRecommendation(p);let {pieces,groups,used,arr,rolls,boxes,gap,linear}=p,rl=sum(rolls,loaded),bl=sum(boxes,loaded),nr=sum(rolls,a=>a.n),nb=sum(boxes,a=>a.n);
- try{localStorage.setItem(storage,JSON.stringify(state));localStorage.setItem('roll-v18-opened','1');window.syncSchedule?.();$('status').textContent='本机已暂存'}catch{$('status').textContent='请手动保存'}
+ try{localStorage.setItem(storage,JSON.stringify(state));localStorage.setItem('roll-v18-opened','1');$('status').textContent='本机已暂存'}catch{$('status').textContent='请手动保存'}
  $('stats').innerHTML=[['装入布卷 / 需求',fmt(rl)+' / '+fmt(nr),rl<nr],[boxes.some(a=>a.type==='p')?'箱／托盘 / 需求':'装入纸箱 / 需求',fmt(bl)+' / '+fmt(nb),bl<nb],['货物毛重 · kg',fmt(used,1)],['剩余货重额度 · kg',fmt(Math.max(0,state.limit-used),1)]].map(([l,v,red])=>'<div><span>'+l+'</span><strong class="'+(red?'warn':'good')+'">'+v+'</strong></div>').join('');
  const itemVolumes=spaceEstimate(state,p).by;
  $('out').innerHTML=table(['品名','装柜要求','需求','本柜','余货','装入米数','毛重 kg','装货估算 m³'],arr.map(a=>{
@@ -1358,6 +1357,12 @@ function trial(i){
 }
 function carry(){if(!plan||!plan.arr.some(a=>a.left))return alert('没有需要转出的余货。');if(!plan.pieces.length)return alert('本柜没有装入货物，请先调整尺寸或规则。');if(confirm('将用余货替换当前清单。需要保留本柜时，请先保存方案。')){state.items=state.items.map((a,i)=>({...a,n:plan.arr[i].left})).filter(a=>a.n);refresh()}}
 function download(name,body,type){
+ const translate=window.loadboxText??(x=>x);
+ if(type.startsWith('text/csv')&&document.documentElement.lang==='en'){
+  const rows=body.split('\r\n');
+  body=rows.map((line,i)=>i===0||rows[i-1]===''?translate(line):line).join('\r\n');
+ }else if(type.startsWith('text/plain'))body=translate(body);
+ name=translate(name);
  const blob=new Blob([body],{type});
  const direct=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);};
  try{
@@ -1372,7 +1377,7 @@ function download(name,body,type){
 }
 function savePlan(){if(plan)download('配柜方案.json',JSON.stringify(state,null,2),'application/json')}
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let t=JSON.parse(await f.text());if(t?.schema==='rollworkbench-2'){restoreBackup(t);return}if(valid(t))throw Error();state=withLegacy(t);refresh()}catch{alert('请打开由本工具保存的有效 JSON 方案。')}e.target.value=''};
-function pasteIn(){let data=[],lines=$('raw').value.trim().split(/\r?\n/);for(let [i,s] of lines.entries()){let [k,name,n,l,w,u,v,j]=s.split(/[\t,，]/).map(x=>x.trim());let a=k==='卷'?{...roll(),name,n:+n,l:+l,d:+w,kg:+u,m:+v||0}:k==='箱'?{...box(),name,n:+n,l:+l,w:+w,h:+u,kg:+v,stack:+j}:['托','托盘'].includes(k)?{...pallet(),name,n:+n,l:+l,w:+w,h:+u,kg:+v,stack:j?+j:1}:null;if(!a||valid({...state,items:[a]})||(k==='卷'&&v&&!Number.isFinite(+v))){$('err').textContent='第 '+(i+1)+' 行格式或尺寸错误，请对照上方列序。';return}data.push(a)}
+function pasteIn(){let data=[],lines=$('raw').value.trim().split(/\r?\n/);for(let [i,s] of lines.entries()){let [k,name,n,l,w,u,v,j]=s.split(/[\t,，]/).map(x=>x.trim());k=({roll:'卷',carton:'箱',box:'箱',pallet:'托'})[k.toLowerCase()]??k;let a=k==='卷'?{...roll(),name,n:+n,l:+l,d:+w,kg:+u,m:+v||0}:k==='箱'?{...box(),name,n:+n,l:+l,w:+w,h:+u,kg:+v,stack:+j}:['托','托盘'].includes(k)?{...pallet(),name,n:+n,l:+l,w:+w,h:+u,kg:+v,stack:j?+j:1}:null;if(!a||valid({...state,items:[a]})||(k==='卷'&&v&&!Number.isFinite(+v))){$('err').textContent='第 '+(i+1)+' 行格式或尺寸错误，请对照上方列序。';return}data.push(a)}
  if(state.items.length+data.length>60){$('err').textContent='最多 60 种货物。';return}state.items.push(...data);$('raw').value='';$('err').textContent='';$('paste').close();refresh()}
 function csv(){if(!plan)return;const v=spaceEstimate(state,plan);let m=[['柜内体积 m³','装货估算 m³','体积利用率'],[+v.container.toFixed(3),+v.loaded.toFixed(3),fmt(v.rate,1)+'%'],[],['品名','单位','装柜要求','需求','装入','余货','装入米数','装入毛重kg','装货估算 m³'],...plan.arr.map(a=>[a.name,unitOf(a),a.required?'必须装足':'可以减量',a.n,loaded(a),a.left,a.type==='r'&&a.m?+(loaded(a)*a.m).toFixed(2):'',+(loaded(a)*a.kg).toFixed(2),+((v.by.get(a.id)??0).toFixed(3))]),[],['序号','品名','区域','方向','距柜头cm','距侧壁cm','离地cm','占长cm','占宽cm','占高cm','单件kg'],...plan.pieces.map((p,i)=>[i+1,p.a.name,plan.groups[p.g].label,{x:'纵摆',y:'横摆',z:'立摆',b:p.a.type==='p'?'托盘':'纸箱'}[p.dir],...[p.x,p.y,p.z,p.dx,p.dy,p.dz,p.a.kg].map(x=>+x.toFixed(3))])];download('配载明细.csv','\ufeff'+m.map(r=>r.map(v=>'"'+(typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'":"")+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')}
 
@@ -1459,4 +1464,468 @@ function mobileTab(tab){
 }
 if(smallScreen.matches){document.body.dataset.phone='edit';$('commonProfiles').open=false;$('packingRules').open=false;}
 window.addEventListener('resize',draw);if(syncSavedProfiles())persistDb();refresh();
-</script><!--SYNC_CLIENT--></html>
+</script>
+<script>
+(()=>{
+const pairs=`装柜吧 · LoadBox|LoadBox
+装柜工作台|LoadBox
+离线版|Offline edition
+工具|Tools
+录入本柜货物|Enter cargo
+先选柜型，再填包装尺寸。填好后点底部「看排布」。|Select a container and enter package dimensions, then tap Layout.
+货物清单|Cargo list
+从 Excel 粘贴|Paste from Excel
+常用规格|Saved specifications
+包装外尺寸用 cm，重量用 kg，同尺寸布卷共用排位。每种物料可设为「必须装足」或「可以减量」，需求不改，未装的记余货。数字框留空按 0 处理，可直接输入。电脑版用 ↑ ↓ ← → 切换输入格。|Use cm and kg. Rolls of the same size share rows. Mark items as required or flexible; unplaced units remain in the list. Blank numbers count as zero. Use arrow keys to move between fields on desktop.
+面料卷|Fabric roll
+辅料箱|Accessory carton
+托盘|Pallet
+装柜规则|Loading rules
+柜内尺寸、门洞与载重|Interior, door and payload
+预设取自|Presets from
+干货柜规格|dry-container specifications
+仅供预算。实际以柜体铭牌、柜门实测和线路限重为准。门洞校验是单件静态尺寸检查，不验证进柜转弯、受力或绑扎。|Estimates only. Check the actual container, doorway and route limits. The door check does not verify turning, load bearing or securing.
+计算依据与限制|Method and limitations
+纵摆时包装长和占位直径相同的货物按首次出现顺序合并排布，底层取柜宽可放卷数，次层少一卷，按圆心高度差 0.866 倍直径交错。最后一排可贴柜门。不同规格的零头可能各占一排，可调整顺序。点击单品试满可单独测出该品种整柜容量，不改变清单。|Lengthwise rows group rolls of the same length and packing diameter. Layers alternate by one roll with a vertical pitch of 0.866 diameters. The last row may be anchored near the doors. Use Single-item estimate to compare capacity without changing your list.
+横摆以整列平码，余下两块地面可立摆，立卷上方不叠加。辅料箱按同规格成垛，可水平转向；可选先试填末排前的空隙，也可划柜头独立区。试算会保留无法装入的货物，不保证最优解。|Crosswise rolls are laid in columns. Upright rolls may fill leftover floor space, without stacking above them. Cartons can rotate flat and stack by size. Choose a gap or reserve the front. This is a heuristic, not a guaranteed optimum.
+纸箱排布基于|Carton packing is based on
+的 MIT 开源算法。数据仅在本机处理。|under the MIT license. Calculations run in your browser.
+装柜预排|Loading preview
+先看装入量和体积利用率，再看每一区怎么摆。|Check quantities and volume utilization, then inspect each zone.
+体积估算|Volume estimate
+推荐排布|Recommended layout
+复制排布单|Copy load plan
+柜内排布|Container layout
+立体|3D
+俯视|Top view
+侧视|Side view
+看单排|Row view
+复位|Reset view
+集装箱内布卷、纸箱和托盘位置|Rolls, cartons and pallets inside the container
+装载进度|Loading progress
+全部|All
+播放速度|Playback speed
+播放|Play
+暂停|Pause
+速度|Speed
+标准|Normal
+查看层数，0 为全部|Layer number; 0 shows all
+显示柜体|Show container outline
+分货物配载结果|Results by cargo item
+编辑货物|Edit cargo
+余货转下一柜|Move leftovers to next load
+记实装|Record actual loading
+分区与装柜顺序|Zones and loading sequence
+点选图下的排号查看截面，拖动进度条可逐件检查。估算结果须结合包装变形、可达性和现场承载条件复核。|Select a row below the diagram to see its cross-section. Drag the slider to review loading piece by piece. Verify deformation, access and support on site.
+方案、规格档案和实装记录保存在当前浏览器。本版本不联网，不会上传业务数据；可在「实装台账」导出完整备份，再在其他设备导入。装载回放展示排入顺序，不验证现场进柜路径。|Plans, saved specifications and actual loading records stay in this browser. The offline edition does not connect to a server or upload data. Export a full backup from Actual loading and import it on another device. Replay shows placement order, not how cargo physically moves into the container.
+工作台导航|Workspace navigation
+录入|Cargo
+看排布|Layout
+实装台账|Loading log
+私人资料库|Private vault
+关闭|Close
+工作台工具|Workspace tools
+导入备份或方案|Import backup or plan
+保存当前方案|Save current plan
+导出完整备份|Export full backup
+用完整备份在设备之间传递资料。离线版不会上传数据。|Transfer a full backup between devices. This offline edition does not upload any data.
+示例 / 新建|Examples / New plan
+打开方案|Open plan
+保存方案|Save plan
+导出配载表|Export loading CSV
+载入方案|Load a plan
+将替换当前清单。需要保留时，请先保存方案。|This replaces the current list. Save the plan first if you want to keep it.
+样例 纯面料|Example: fabric only
+样例 第 6、7 排夹缝演示|Example: gap before row 7
+三类空模板|Blank template: three cargo types
+空白清单|Empty cargo list
+取消|Cancel
+从 Excel 追加货物|Add items from Excel
+每行一类，按下列列序复制，不含表头。可用制表符或逗号分隔，必须给出单件毛重。布卷最后一列为每卷米数，可省略。|Paste one item type per line without a header. Separate columns with tabs or commas. Gross weight is required; meters per roll is optional.
+卷，名称，卷数，包装长度，外径，毛重，米数|roll, name, quantity, packed length, outer diameter, gross kg, meters
+箱，名称，箱数，长，宽，高，毛重，限叠层数|carton, name, quantity, length, width, height, gross kg, max layers
+托，名称，托数，长，宽，高，毛重，限叠层数（可省，默认 1）|pallet, name, quantity, length, width, height, gross kg, max layers (optional; defaults to 1)
+追加并试算|Add and calculate
+记录本柜实际装载|Record this load
+实装由现场填，模拟结果不当实绩。装完一种就能记：留空表示待登记，0 表示没装；同一日期、柜号和方案可续记。实装大于 0 的货物会把填写的规格存入常用档案。|Enter the actual counts, not the estimates. Blank means pending; zero means none loaded. You can add to a record with the same date, container ID and plan. Items with a positive actual count can be saved to your specifications.
+保存实装|Save actuals
+导出实装 CSV|Export actuals CSV
+完整备份|Full backup
+导入备份|Import backup
+实装记录包含当时的柜型、规格、模拟和实数；复用只开新计划，不改旧记录。|Entries contain the container, specifications, estimates and actuals. Reuse starts a new plan without changing history.
+跨缝横摆 · 理论候选|Cross-gap loading: theoretical option
+单品最大装量估算|Single-item capacity estimate
+选 择已保存|Select saved
+选择已保存|Select saved 
+暂无|No saved 
+常用面料|Saved fabric specifications
+常用辅料箱|Saved carton specifications
+常用托盘|Saved pallet specifications
+加入|Add
+档案| profiles
+新面料|New fabric
+演示卷布|Sample fabric
+吊牌箱 · 示例|Sample tag carton
+日期|Date
+柜号 / 批次|Container ID / batch
+柜号、工厂或出运期|Container ID, factory or shipping batch
+实装毛重 kg|Actual gross weight (kg)
+可留空|Optional
+品名|Item
+模拟装入|Estimated loaded
+实装数量|Actual quantity
+实装记录|Actual records
+留空＝待登记|Blank = pending
+现场排法 / 异常|On-site layout / exceptions
+例：6–7 排之间补了多少箱，有无压缩或改摆|Example: cartons between rows 6 and 7, compression or layout changes
+未填写柜号|No container ID
+模拟|Estimate
+实际|Actual
+待登记|Pending
+无备注|No notes
+用规格新建计划|Use specifications in a new plan
+还没有实装记录。装完一柜后点「记实装」，模拟数和实装数分开留存。|No entries yet. Use Record actual loading after loading a container; actuals are kept separate from estimates.
+装柜日期|Loading date
+柜号|Container ID
+柜型|Container type
+单位|Unit
+模拟数|Estimated count
+实装数|Actual count
+差额|Difference
+全柜实装毛重kg|Actual gross load (kg)
+备注|Notes
+自定义柜|Custom container
+自定义|Custom
+允许|Allowed
+禁用|Off
+名称|Name
+上移|Move up
+移除|Remove
+卷数|Roll quantity
+箱数|Carton quantity
+托数|Pallet quantity
+毛重 / 卷|Gross kg / roll
+毛重 / 箱|Gross kg / carton
+毛重 / 托|Gross kg / pallet
+米 / 卷|Meters / roll
+包装长度|Packed length
+包装外径|Outer diameter
+占位直径|Packing diameter
+最多叠层|Max layers
+托盘长|Pallet length
+托盘宽|Pallet width
+托盘高|Pallet height
+箱长|Carton length
+箱宽|Carton width
+箱高|Carton height
+装柜要求|Loading priority
+可以减量|Flexible
+必须装足|Required
+摆放位置|Placement zone
+自动推荐|Automatic
+柜头（远离柜门）|Front (away from doors)
+柜尾（靠近柜门）|Rear (near doors)
+柜中|Middle
+托盘横向摆法|Pallet alignment
+自动排宽|Automatic alignment
+左右贴边|Against both walls
+两托靠拢（居中）|Pair together at center
+托盘顶部是否可压货|Can cargo rest on this pallet?
+可压货（按确认的承重）|Yes, within confirmed limit
+每托顶部允许承重 kg|Max load on top of each pallet (kg)
+托盘上方承托方式|Support across pallets
+按名义找平联排（理论）|Treat aligned pallet tops as level (estimate)
+只按单托承托|Support only on one pallet
+托盘上方布卷最多叠层|Max roll layers above pallets
+不可压货|No loading on top
+承重未填 · 暂不可压货|No bearing capacity entered; do not load on top
+可压货 · 每托上方限|Top loading allowed; max per pallet:
+水平转向|Rotate horizontally
+占位直径填 0 沿用外径。仅在有现场依据时调小。|Leave packing diameter at 0 to use the outer diameter. Reduce it only when measurements support it.
+带货托盘填含货外尺寸和总毛重。顶部默认不可压货。顶部可压并填了限重才计算。默认同高、连续托面按找平联排；现场可按实际平整度降层。出现支撑断开或悬空时不跨托。|For a loaded pallet, enter its overall size and total weight. Loading on top is disabled until you confirm a limit. The model assumes adjacent, equal-height tops are level; verify support on site and reduce layers if needed.
+单品试满|Single-item estimate
+从下方添加一批货物，或从 Excel 粘贴。|Add cargo below or paste from Excel.
+主体层数|Main rows: layers
+门口层数|Door row: layers
+横摆列上限|Crosswise column limit
+末排贴门，留出中间空隙|Anchor the last row near the doors to reserve a gap
+辅料区|Accessory zone
+末排前间隙补箱|Fill the gap before the last row
+纸箱／托盘优先 · 自动划区|Cartons/pallets first: auto zone
+手动限定柜头长度|Set front-zone length manually
+锁定当前辅料区|Lock accessory zone
+柜头预留长度 cm|Reserved front length (cm)
+夹缝先横摆布卷，再补辅料箱|Place crosswise rolls before cartons in the gap
+输入框会按当前柜型、货物和剩余夹缝限制可填值。每种箱或托盘可固定柜头、柜中、柜尾，也可交给系统。下拉区和锁定仅用于未指定位置的货。|Inputs are limited by container dimensions, cargo and available gaps. Set each carton or pallet to Front, Middle, Rear, or Automatic. The zone lock applies only to items without a set position.
+内长|Interior length
+内宽|Interior width
+内高|Interior height
+门洞宽|Door width
+门洞高|Door height
+货重上限 kg|Payload limit (kg)
+剩余载重不足|Insufficient payload remaining
+单件过不了门洞|Item does not fit through the door
+柜宽不够并排，按单列|Too narrow for two abreast; one column
+柜内体积|Interior volume
+装货体积（估算）|Estimated loaded volume
+体积利用率|Volume utilization
+利用率 = 推荐方案装货体积 ÷ 柜内体积。布卷按圆柱、箱和托盘按外廓体积；地面布卷用排布直径，托面用包装外径。跨缝待核候选不计入。|Utilization = loaded volume ÷ interior volume. Rolls use cylinder volume; cartons and pallets use outer dimensions. Floor rolls use packing diameter; rolls on pallets use outer diameter. Unverified cross-gap options are excluded.
+请检查输入|Check your inputs
+待修正|Needs correction
+本机已暂存|Saved on this device
+请手动保存|Please save a backup
+装入布卷 / 需求|Rolls loaded / requested
+装入纸箱 / 需求|Cartons loaded / requested
+箱／托盘 / 需求|Cartons/pallets loaded / requested
+货物毛重 · kg|Cargo gross weight (kg)
+剩余货重额度 · kg|Payload remaining (kg)
+本柜|This load
+余货|Left over
+装入米数|Fabric length loaded (m)
+毛重 kg|Gross weight (kg)
+装货估算 m³|Estimated loaded m³
+待填写包装尺寸|Enter package dimensions
+必装未足|Required quantity not met
+请添加货物。|Add cargo to begin.
+本方案全部排入。|All requested cargo is placed.
+已复制|Copied
+当前无横摆位置|No crosswise space
+当前无可纵摆布卷|No rolls fit lengthwise
+填尺寸后计算上限|Enter dimensions to calculate a limit
+尺寸不合，无法排入|Dimensions do not fit
+先填写托盘尺寸和确认的顶部承重|Enter pallet dimensions and confirmed top-load limit first
+待填写可用布卷规格，或现有净高／承重不足|Enter suitable roll dimensions or check clearance and bearing capacity
+层（按最低一层托高算，实际随摆法复核）| layers (single-pallet height; check the actual layout)
+托盘上方布卷最多叠层|Max roll layers above pallets
+柜头|Front
+柜尾|Rear
+纸箱|Carton
+横摆|Crosswise
+纵摆|Lengthwise
+竖摆|Lengthwise
+立摆|Upright
+基础补位|Basic fill
+装载区|Loading zone
+区域|Zone
+起点 cm|Start (cm)
+件数|Pieces
+数量|Quantity
+怎么摆|Placement
+方向|Orientation
+全柜|Full load
+顶面|Top surface
+划区|Zone allocation
+可减量项留货：|Flexible items left:
+必装项未装足：|Required items left:
+必装项已全部排入。|All required quantities are placed.
+这不是满足要求的装柜方案。|This plan does not meet the requirements.
+按当前参数，试过的排法中单品整柜最多|best single-item capacity among tested layouts:
+托盘上方补装：|Loaded on pallet tops:
+托面试算：|Pallet-top estimates:
+推荐采用|Selected layout:
+跨缝候选（待现场确认，不计入推荐）：|Cross-gap option (verify on site; excluded from main plan):
+其中跨缝横摆|including cross-gap rolls:
+查看承托尺寸|View support dimensions
+立摆最小顶部余高|Minimum overhead clearance for upright rolls:
+余高偏紧，标为待现场确认。|Tight clearance; verify on site.
+仍需核对装入空间。|Verify loading clearance.
+排入|Placed
+托盘顶部余货说明：|Why remaining cargo was not placed on top:
+需求|Requested
+预计装入|Estimated loaded
+剩余|Remaining
+货重约|Estimated gross weight
+货物|Cargo
+序号|No.
+排法|Layout
+单垛上限：|Max per stack:
+支撑|Support
+净缝 cm|Gap (cm)
+左边搭接 cm|Left overlap (cm)
+右边搭接 cm|Right overlap (cm)
+净缝|Gap
+两侧理论搭接各|Modelled overlap on each side
+现场确认|verify on site
+没有已确认、仍有承重和净高的托盘顶部|No confirmed pallet top with spare weight capacity and headroom
+指定区域没有可用托盘顶部|No usable pallet top in the selected zone
+包装底面超出单托范围（不跨托、不悬空）|Package does not fit entirely on one pallet
+平放超出单托范围，立放净高不足|Too long for one pallet when laid flat and too tall when upright
+托盘上方净高不足|Insufficient clearance above pallet
+托盘剩余承重或全柜限重不足|Pallet-top or container weight limit reached
+剩余托面、承重或净高不足以再补一件|Not enough surface, weight allowance or headroom for another item
+已尝试联排，余下受托面、叠层或承重限制|Joined support was tried; remaining items exceed surface, layer or weight limits
+没有需要转出的余货。|There are no leftovers to move.
+本柜没有装入货物，请先调整尺寸或规则。|Nothing is loaded. Check dimensions and rules first.
+将用余货替换当前清单。需要保留本柜时，请先保存方案。|Replace the current list with leftovers? Save this plan first if you want to keep it.
+请打开由本工具保存的有效 JSON 方案。|Select a valid JSON plan saved by LoadBox.
+对比排法|Compare layouts
+装载区|Loading zone
+候选装柜排布俯视图|Top view of candidate layout
+单品候选方案|Single-item option
+末排贴门，中段补摆|Last row at doors, fill middle gap
+从柜头顺排，再补尾部|Start at front, then fill rear
+只纵摆|Lengthwise only
+全立摆|All upright
+全横摆|All crosswise
+托盘紧凑排布|Compact pallet layout
+按箱垛紧凑排布|Compact carton stacks
+长宽混排 · 沿柜长分条|Mixed orientations, lengthwise strips
+长宽混排 · 沿柜宽分条|Mixed orientations, crosswise strips
+俯视：左边柜头，右边柜门。重叠层投影只画一次。|Top view: front on left, doors on right. Overlapping footprints are drawn once.
+本结果受绘图上限影响，不可当成容量上限。|The drawing limit affects this result; do not treat it as maximum capacity.
+拖动旋转 · 双击复位　|Drag to rotate · double-click to reset
+橙框为柜门|Orange outline marks the doors
+柜头在左 · 柜门在右|Front on left, doors on right
+朝柜头看|Looking toward the front
+贴柜门|At the doors
+立摆单层|One upright layer
+画图|Draw
+所有|All
+卷。| rolls.
+卷、| rolls, 
+卷，| rolls, 
+层；| layers; 
+件；| pieces; 
+层。| layers.
+卷交替| rolls, alternating
+原设备|original device
+浏览器未允许持久保存或空间已满。请现在导出备份，关闭页面后可能丢失。|Browser storage is unavailable or full. Export a backup now to prevent losing this work.
+请先填好物料名称、尺寸、单件毛重和最多叠层。|Enter the material name, dimensions, gross weight per item, and maximum layers.
+请先填写本柜货物清单。|Fill in the cargo list first.
+请填日期和至少一种货物的实装数量。留空表示待登记，0 表示没有装。|Enter the date and at least one actual count. Blank means pending; 0 means none.
+请检查实际毛重。|Check the actual gross weight.
+以这条记录的柜型和货物规格替换当前计划？实装记录本身不会改变。|Replace the current plan with this record’s container and specifications? The loading record will remain unchanged.
+将合并备份里的档案和实装记录，不删除现有记录，并打开备份中的方案。继续？|Merge the specifications and actual records without deleting current entries and open the backed-up plan?
+请先填好该物料的外尺寸、单件毛重和最多叠层。|Enter the outer dimensions, gross weight per item, and maximum layers first.
+请检查柜内尺寸、载重、层数和预留长度。层数为 1–60，最多 60 种货物。|Check interior dimensions, payload, layers and reserved length. Layers must be 1–60, with up to 60 material types.
+种物料：数量和层数用整数，已填写的外尺寸至少 5 cm，占位直径不能超过外径。|: Enter whole quantities and layer counts. Dimensions entered must be at least 5 cm, and packing diameter must not exceed outer diameter.
+请检查第|Check item
+已有数量，请补齐包装外尺寸、单件毛重和最多叠层后再试算。| has a quantity. Enter dimensions, gross weight per item, and maximum layers to run the estimate.
+已带入「|Loaded the specification for “
+的规格，数量仍为 0。|”; quantity remains at 0.
+已保存「|Saved “
+下次可直接选用。|You can select it next time.
+这条规格已经保存，不再重复添加。|This specification is already saved.
+存面料档案|Save fabric spec
+存辅料箱档案|Save carton spec
+存托盘档案|Save pallet spec
+没有需要转出的余货。|There are no leftovers to move.
+先填写托盘尺寸和确认的顶部承重|Enter pallet dimensions and the confirmed top-load limit.
+当前可填|Allowed range:
+当前最多|Current maximum:
+装柜填|Enter
+托盘条带|Pallet strips
+纸箱条带|Carton strips
+末排前补装|Gap fill:
+纵摆后的空位|Space behind lengthwise rows
+柜头箱／托盘|Front cartons/pallets
+间隙放托盘|Pallets in gap
+间隙补箱|Cartons in gap
+卷轴沿柜宽|Roll axis across the container
+利用剩余底面|Use remaining floor area
+托盘上方横摆|Crosswise on pallets
+联排托盘上方|On aligned pallets
+托盘上方|On pallet tops
+托面试算|Pallet-top estimate
+跨缝横摆（待核）|Bridging gap (verify)
+按名义找平预排，现场复核承托、承重和防滚固定|Assumes level supports. Confirm support, capacity, and anti-roll securing on site.
+柜头在左|Container front on left
+柜门在右|Doors on right
+查看承托尺寸|View support dimensions
+仅做几何预排，不更改主方案、3D 图和配载数。现场核对两端承托、跨缝能力、找平、防滚和限重后才能采用。|Geometry check only. The main plan, 3D view and quantities do not change. Verify support on both ends, bridging, level, anti-roll restraint and weight limits before use.
+下方 3D 图显示此排布。按柜头到柜门列位置；现场先确认进柜空间、堆码承载和固定方式。|The 3D view shows this plan from front to doors. Confirm loading access, stacking support and restraint on site.
+当前没有可用排位，请核对包装、门洞、限重和装柜规则。|No feasible position found. Check packaging, doorway, payload and rules.
+自下而上：|Bottom to top:
+同规格成垛|Stack matching packages
+最多|Up to
+柜头起点 cm|Front offset (cm)
+占长 cm|Occupied length (cm)
+装入毛重kg|Loaded gross kg
+配载明细|Loading details
+装柜吧备份|LoadBox backup
+推荐排布单|Recommended load plan
+配柜方案|Load plan
+柜内体积。|interior volume.
+待安排|Unplaced
+行格式或尺寸错误，请对照上方列序。| has an invalid field or dimensions. Check the column order.
+最多 60 种货物。|Up to 60 material types.
+请先填完正在编辑的规格，或将未填完的货量先置零。|Complete the item specifications or set unfinished quantities to zero first.
+只可以使用|Only available for
+本机资料未更改。|Local data was not changed.`;
+const dict=new Map(pairs.split('\n').map(row=>row.split('|')));
+const keys=[...dict.keys()].sort((a,b)=>b.length-a.length);
+const escRX=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const match=new RegExp(keys.map(escRX).join('|'),'g');
+const bit=/[\u3400-\u9fff]/;
+const textStates=new WeakMap(), attrStates=new WeakMap();
+const localeKey='loadbox-language';
+let lang='zh-CN';
+try{lang=localStorage.getItem(localeKey)==='en'?'en':'zh-CN';}catch{}
+function en(s){
+ if(!bit.test(s))return s;
+ return s.replace(/第\s*(\d+)\s*排/g,'Row $1').replace(match,(x,at,str)=>{
+  let y=dict.get(x)??x;
+  if(/[a-zA-Z0-9]/.test(str[at-1]??'')&&/^[a-zA-Z]/.test(y))y=' '+y;
+  if(/[a-zA-Z0-9]/.test(str[at+x.length]??'')&&/[a-zA-Z]$/.test(y))y+=' ';
+  return y;
+ }).replace(/(\d)\s*卷(?=\s|$|[；。/])/g,'$1 rolls').replace(/(\d)\s*箱(?=\s|$|[；。/])/g,'$1 cartons')
+ .replace(/(\d)\s*托(?=\s|$|[；。/])/g,'$1 pallets').replace(/(\d)\s*层(?=\s|$|[；。/）])/g,'$1 layers')
+ .replace(/，/g,', ').replace(/；/g,'; ').replace(/：/g,': ').replace(/。/g,'. ').replace(/？/g,'?').replace(/\s{2,}/g,' ');
+}
+window.loadboxText=s=>typeof s==='string'&&lang==='en'?en(s):s;
+const attributes=['title','placeholder','aria-label','alt','content'];
+const excluded='script,style,textarea,[data-user-text],.language-switch';
+function translateText(n){
+ if(!n.parentElement||n.parentElement.closest(excluded))return;
+ const current=n.nodeValue;
+ let v=textStates.get(n);
+ if(!v||v.last!==current)v={source:current};
+ v.last=window.loadboxText(v.source);textStates.set(n,v);
+ if(v.last!==current)n.nodeValue=v.last;
+}
+function translateAttrs(el){
+ if(el.closest(excluded))return;
+ let m=attrStates.get(el);
+ for(const k of attributes){
+  if(!el.hasAttribute(k))continue;
+  const cur=el.getAttribute(k);
+  let v=m?.get(k);
+  if(!v||v.last!==cur){if(!bit.test(cur))continue;v={source:cur};}
+  if(!m){m=new Map();attrStates.set(el,m);}
+  v.last=window.loadboxText(v.source);m.set(k,v);
+  if(v.last!==cur)el.setAttribute(k,v.last);
+ }
+}
+function apply(n){
+ if(n.nodeType===3){translateText(n);return;}
+ if(n.nodeType!==1||n.closest(excluded))return;
+ translateAttrs(n);for(const child of n.childNodes)apply(child);
+}
+function toggle(v){
+ lang=v==='en'?'en':'zh-CN';document.documentElement.lang=lang;
+ try{localStorage.setItem(localeKey,lang);}catch{}
+ for(const b of document.querySelectorAll('[data-language]'))b.setAttribute('aria-pressed',String(b.dataset.language===lang));
+ apply(document.documentElement);
+}
+const changes=new Set();let scheduled=false;
+function queue(n){if(!n)return;changes.add(n);if(scheduled)return;scheduled=true;
+ requestAnimationFrame(()=>{scheduled=false;for(const x of changes)if(x.isConnected)apply(x);changes.clear();});}
+function init(){
+ toggle(lang);
+ new MutationObserver(records=>{
+  for(const r of records){
+   if(r.type==='attributes'){const v=attrStates.get(r.target)?.get(r.attributeName);if(v?.last!==r.target.getAttribute(r.attributeName))queue(r.target);}
+   else if(r.type==='characterData'){if(textStates.get(r.target)?.last!==r.target.nodeValue)queue(r.target);}
+   else for(const n of r.addedNodes)queue(n);
+  }
+ }).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-language]');if(b)toggle(b.dataset.language);});
+}
+const alert0=window.alert.bind(window),confirm0=window.confirm.bind(window);
+window.alert=s=>alert0(window.loadboxText(s));window.confirm=s=>confirm0(window.loadboxText(s));
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+</script>
+</html>
+
