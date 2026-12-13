@@ -64,27 +64,52 @@
 .lb-forecast-focus{display:grid;gap:4px;font-size:.92rem}
 .lb-forecast-focus select{width:100%;min-width:0}
 .lb-forecast-actions{flex-wrap:wrap}
-#lbForecastApply[hidden]{display:none}
 #lbForecastDialog{max-height:calc(100dvh - 28px);overflow:auto}
+.lb-cargo-pick-label{font-weight:700;margin-bottom:6px;font-size:.93rem}
+.lb-cargo-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.lb-cargo-picker button{display:flex;justify-content:center;align-items:center;gap:4px;padding:7px 3px;min-width:0;min-height:42px;font-size:.85rem;line-height:1.15;white-space:normal}
+.lb-cargo-picker button[data-selected="true"]{background:#e7f5f3;border-color:#37958d;color:#145f58;font-weight:700}
+.lb-cargo-check{font-weight:700;flex:none}
+.lb-cargo-section{margin-top:12px;scroll-margin-top:76px}
+.lb-cargo-heading{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;border-top:1px solid #d8e4e7;padding:6px 0}
+.lb-cargo-heading h3{margin:0;font-size:.94rem;color:#244a54}
+.lb-cargo-heading button{margin-left:auto;min-height:38px}
+.lb-cargo-spec{display:inline-block;padding:3px 6px;font-size:.76rem;border-radius:4px;color:#235b63;background:#eaf4f5;margin-top:6px}
+#lbCargoHint[hidden],.lb-cargo-heading [hidden]{display:none}
+.lb-forecast-kind{margin:2px 0 4px;min-width:0;padding:2px 5px 4px;border:0;border-top:1px solid #d6e4e6}
+.lb-forecast-kind legend{font-size:.88rem;font-weight:700;color:#254b58;padding:0 4px 0 0}
+.lb-forecast-kind label+label{margin-top:2px}
+.lb-cargo-quick{display:flex;align-items:center;justify-content:space-between;gap:4px 9px;flex-wrap:wrap}.lb-cargo-quick label{font-size:.85rem}.lb-cargo-quick select{width:auto}.lb-cargo-quick input{margin-right:3px}
+#lbSimIntro[hidden],#lbSimTrial[hidden],#lbSimMainBefore[hidden],#lbSimMainAfter[hidden],#lbSimCanvas[hidden],#lbTrialAdopt[hidden],#flow[hidden]{display:none}.lb-cargo-quick select{max-width:100%}.lb-cargo-quick{justify-content:flex-start;column-gap:14px}#lbSimTrial .tight{flex-wrap:wrap}
 </style>
-<header><div class="tools"><svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10L18 2l15 8v16l-15 8-15-8zM3 10l15 8 15-8M18 18v16M8 14v12m5-9v11m10-11v11m5-14v12"/></svg><h1>装柜吧 · LoadBox</h1><span style="color:#adced6" id="headerKind">40HQ</span><span style="color:#adced6">v1.21 · 离线版</span></div>
+<header><div class="tools"><svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10L18 2l15 8v16l-15 8-15-8zM3 10l15 8 15-8M18 18v16M8 14v12m5-9v11m10-11v11m5-14v12"/></svg><h1>装柜吧 · LoadBox</h1><span style="color:#adced6" id="headerKind">40HQ</span><span style="color:#adced6">v1.22 · 离线版</span></div>
 <div class="tools desk-tools"><span id="status"></span><button onclick="samples()">示例 / 新建</button><button onclick="$('file').click()">打开方案</button><input id="file" type="file" accept=".json" hidden><button onclick="savePlan()">保存方案</button><button onclick="showRecords()">实装台账</button><button class="primary" onclick="csv()">导出配载表</button></div><div class="language-switch" data-user-text role="group" aria-label="Language"><button type="button" data-language="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" aria-pressed="false">EN</button></div><button class="phone-only" onclick="$('mobileMenu').showModal()">工具</button></header>
-<main><aside id="edit"><div class="phone-only intro"><strong>录入本柜货物</strong><p>先选柜型，再填包装尺寸。填好后点底部「看排布」。</p></div><div id="mobileValidation" class="phone-only" role="status" hidden></div><section class="panel pad"><div class="row"><h2>货物清单</h2><div class="tight"><button type="button" class="btnlink" onclick="lbForecastOpen()">装柜前预排</button><button class="btnlink" onclick="$('paste').showModal()">从 Excel 粘贴</button></div></div>
-<div class="tight next" id="containerChoice"></div><details class="next" id="commonProfiles" open><summary>常用规格</summary><div class="next" id="profileChoice"></div><div class="sub good" id="profileStatus" role="status"></div></details><div class="muted">包装外尺寸用 cm，重量用 kg，同尺寸布卷共用排位。每种物料可设为「必须装足」或「可以减量」，需求不改，未装的记余货。数字框留空按 0 处理，可直接输入。电脑版用 ↑ ↓ ← → 切换输入格。</div><div id="items"></div><div class="add"><button onclick="add('r')">＋ 面料卷</button><button onclick="add('b')">＋ 辅料箱</button><button onclick="add('p')">＋ 托盘</button></div></section>
-<details class="panel pad next" id="packingRules" open><summary>装柜规则</summary><div id="options"></div></details>
+<main><aside id="edit"><div id="mobileValidation" class="phone-only" role="status" hidden></div><section class="panel pad"><div class="row"><h2>货物清单</h2><div class="tight"><button type="button" class="btnlink" onclick="lbForecastOpen()">装柜前预排</button><button class="btnlink" onclick="$('paste').showModal()">从 Excel 粘贴</button></div></div>
+<div class="lb-cargo-quick next"><div id="containerChoice"></div><div id="lbCargoGroupQuick"></div></div><div id="lbCargoGroupHint"></div>
+<div class="next lb-cargo-pick-wrap">
+ <div class="lb-cargo-pick-label">本柜装什么？</div>
+ <div class="lb-cargo-picker" id="lbCargoPicker" role="group" aria-label="选择物料类别">
+  <button type="button" onclick="lbCargoChoose('r')" data-cargo-choice="r"><span class="lb-cargo-check" aria-hidden="true" data-user-text>＋</span><span>面料卷</span></button>
+  <button type="button" onclick="lbCargoChoose('b')" data-cargo-choice="b"><span class="lb-cargo-check" aria-hidden="true" data-user-text>＋</span><span>辅料箱</span></button>
+  <button type="button" onclick="lbCargoChoose('p')" data-cargo-choice="p"><span class="lb-cargo-check" aria-hidden="true" data-user-text>＋</span><span>托盘</span></button>
+ </div>
+ <p class="help" id="lbCargoHint">只选这柜要装的物料；混装就选多类。</p>
+</div>
+<details class="next" id="commonProfiles"><summary>常用规格</summary><div class="next" id="profileChoice"></div><div class="sub good" id="profileStatus" role="status"></div></details><div id="items"></div></section>
+<details class="panel pad next" id="packingRules"><summary>装柜规则</summary><div id="options"></div></details>
 <details class="panel pad next" id="detailedDims"><summary>柜内尺寸、门洞与载重</summary><div id="dims"></div><p>预设取自 <span>Maersk 干货柜规格</span>，仅供预算。实际以柜体铭牌、柜门实测和线路限重为准。门洞校验是单件静态尺寸检查，不验证进柜转弯、受力或绑扎。</p></details>
 <details class="panel pad next"><summary>计算依据与限制</summary><p>纵摆时包装长和占位直径相同的货物按首次出现顺序合并排布，底层取柜宽可放卷数，次层少一卷，按圆心高度差 0.866 倍直径交错。最后一排可贴柜门。不同规格的零头可能各占一排，可调整顺序。点击单品试满可单独测出该品种整柜容量，不改变清单。</p><p>横摆以整列平码，余下两块地面可立摆，立卷上方不叠加。辅料箱按同规格成垛，可水平转向；可选先试填末排前的空隙，也可划柜头独立区。试算会保留无法装入的货物，不保证最优解。</p><p>纸箱排布基于 <span>ContainerLoader</span> 的 MIT 开源算法。数据仅在本机处理。</p></details></aside>
-<div class="calc"><div class="phone-only intro"><strong>装柜预排</strong><p>先看装入量和体积利用率，再看每一区怎么摆。</p></div><div id="alert"></div><section class="panel metric" id="stats"></section><section class="panel next" aria-label="体积估算"><div class="metric volumetric" id="volumeStats"></div><div class="helper" id="volumeNote"></div></section>
+<div class="calc"><div class="phone-only intro"><strong>装柜预排</strong><p>先看装入量和体积利用率，再看每一区怎么摆。</p></div><div id="alert"></div><section class="panel pad next" id="lbSimIntro"><h2>装柜前预排</h2><p class="help">先选柜型和排布方式，再录物料。点「试算」后自动显示这次的模拟。</p><button type="button" class="primary" onclick="lbForecastOpen()">装柜前预排</button></section><section class="panel pad next" id="lbSimTrial" hidden><div class="row"><h2>试算模拟</h2><div class="tight"><button type="button" onclick="lbForecastOpen(true)">调整试算</button><button type="button" onclick="lbTrialBack()">返回原清单</button><button type="button" class="primary" id="lbTrialAdopt" onclick="lbForecastCommit()" hidden>采用目标数量</button></div></div><p class="help">试算结果和模拟未改动原清单。</p><div id="lbTrialSummary" aria-live="polite"></div></section><div id="lbSimMainBefore" hidden><section class="panel metric" id="stats"></section><section class="panel next" aria-label="体积估算"><div class="metric volumetric" id="volumeStats"></div><div class="helper" id="volumeNote"></div></section>
 <section class="panel pad next" id="lbGroupSummary" aria-live="polite" hidden></section>
 <section class="panel pad next lb-candidates" id="lbCandidatePanel" data-loadbox-comparison hidden><h2>排法对比</h2><p class="help" id="lbCandidateNote"></p><div class="lb-candidate-grid next" id="lbCandidateGrid"></div><div class="help" id="lbCandidateDetail"></div></section>
 <section class="panel pad next" id="recommend" aria-live="polite"><div class="row"><h2>推荐排布</h2><div class="tight"><button type="button" class="btnlink" onclick="lbForecastOpen()">装柜前预排</button><button onclick="copyRecommendation()" id="copyRec">复制排布单</button></div></div><div id="recLead" class="next"></div><div id="recMethod" class="help"></div><div id="recSequence" class="scroll next"></div></section>
-<section class="panel next"><div class="row group"><h2>柜内排布</h2><div class="tight tabs" id="views"><button data-view="iso">立体</button><button data-view="top">俯视</button><button data-view="side">侧视</button><button data-view="face">看单排</button><button onclick="resetView()">复位</button></div></div>
+</div><section class="panel next" id="lbSimCanvas" hidden><div class="row group"><h2>柜内排布</h2><div class="tight tabs" id="views"><button data-view="iso">立体</button><button data-view="top">俯视</button><button data-view="side">侧视</button><button data-view="face">看单排</button><button onclick="resetView()">复位</button></div></div>
 <div class="vis"><canvas id="cv" aria-label="集装箱内布卷、纸箱和托盘位置"></canvas><div class="tag" id="direction"></div></div>
 <div id="key"></div><div class="chips" id="parts"></div><div class="slider"><span>装载进度</span><input type="range" min="0" value="0" id="progress"><span id="prog"></span><button onclick="step(-1)">− 1</button><button onclick="step(1)">＋ 1</button><button onclick="allIn()">全部</button><button id="replay" class="primary" onclick="replay()">▶ 播放</button><label>速度 <select onchange="replaySpeed(this.value)" aria-label="播放速度"><option value="175">慢</option><option value="85" selected>标准</option><option value="35">快</option></select></label><label>层 <input id="layerNo" aria-label="查看层数，0 为全部" type="number" min="0" max="0" value="0" onchange="showLayer(this.value)" style="width:64px"></label><small>0 全部</small><label><input type="checkbox" checked onchange="showHull=this.checked;draw()"> 显示柜体</label></div><div class="notice" id="flow"></div><div class="group" id="gapPanel" hidden></div></section>
-<div class="row next"><h2>分货物配载结果</h2><div class="tight"><button class="mob" style="display:none" onclick="mobileTab('edit')">编辑货物</button><button onclick="carry()">余货转下一柜</button><button class="primary" onclick="beginRecord()">记实装</button></div></div>
+<div id="lbSimMainAfter" hidden><div class="row next"><h2>分货物配载结果</h2><div class="tight"><button class="mob" style="display:none" onclick="mobileTab('edit')">编辑货物</button><button onclick="carry()">余货转下一柜</button><button class="primary" onclick="beginRecord()">记实装</button></div></div>
 <section class="panel next"><div class="scroll" id="out"></div><div id="compare" class="helper"></div></section>
 <details class="panel pad next" open><summary>分区与装柜顺序</summary><div class="scroll" id="zones"></div><p>点选图下的排号查看截面，拖动进度条可逐件检查。估算结果须结合包装变形、可达性和现场承载条件复核。</p></details>
-<div class="legal">方案、规格档案和实装记录保存在当前浏览器。本版本不联网，不会上传业务数据；可在「实装台账」导出完整备份，再在其他设备导入。装载回放展示排入顺序，不验证现场进柜路径。</div></div></main>
+<div class="legal">方案、规格档案和实装记录保存在当前浏览器。本版本不联网，不会上传业务数据；可在「实装台账」导出完整备份，再在其他设备导入。装载回放展示排入顺序，不验证现场进柜路径。</div></div></div></main>
 <nav class="phone-only phone-nav" aria-label="工作台导航">
  <button data-phone-tab="edit" aria-pressed="true" onclick="mobileTab('edit')">录入</button>
  <button data-phone-tab="calc" aria-pressed="false" onclick="mobileTab('calc')">看排布</button>
@@ -98,19 +123,19 @@
  <button onclick="$('mobileMenu').close();exportBackup()">导出完整备份</button>
  <button onclick="$('mobileMenu').close()">关闭</button>
  </div><p class="help">用完整备份在设备之间传递资料。离线版不会上传数据。</p></dialog>
-<dialog id="sample"><h2>载入方案</h2><p class="help">将替换当前清单。需要保留时，请先保存方案。</p><div class="add" style="flex-wrap:wrap"><button onclick="preset(0)">样例 纯面料</button><button onclick="preset(1)">样例 第 6、7 排夹缝演示</button><button onclick="preset(3)">三类空模板</button><button onclick="preset(2)">空白清单</button><button onclick="$('sample').close()">取消</button></div></dialog>
+<dialog id="sample"><h2>载入方案</h2><p class="help">将替换当前清单。需要保留时，请先保存方案。</p><div class="add" style="flex-wrap:wrap"><button onclick="preset(0)">样例 纯面料</button><button onclick="preset(1)">样例 第 6、7 排夹缝演示</button><button onclick="preset(2)">新建（先选物料）</button><button onclick="$('sample').close()">取消</button></div></dialog>
 <dialog id="paste"><h2>从 Excel 追加货物</h2><p class="help">每行一类，按下列列序复制，不含表头。可用制表符或逗号分隔，必须给出单件毛重。布卷最后一列为每卷米数，可省略。</p><p class="helpbox">卷，名称，卷数，包装长度，外径，毛重，米数<br>箱，名称，箱数，长，宽，高，毛重，限叠层数<br>托，名称，托数，长，宽，高，毛重，限叠层数（可省，默认 1）</p><textarea id="raw" rows="6" placeholder="卷,深灰色,320,158,30,24,70&#10;箱,尺码标,45,50,40,30,12,6"></textarea><p id="err" class="warn"></p><div class="row"><button onclick="$('paste').close()">取消</button><button class="primary" onclick="pasteIn()">追加并试算</button></div></dialog>
 <dialog id="actual"><h2>记录本柜实际装载</h2><p class="help">实装由现场填，模拟结果不当实绩。装完一种就能记：留空表示待登记，0 表示没装；同一日期、柜号和方案可续记。实装大于 0 的货物会把填写的规格存入常用档案。</p><div id="actualForm"></div><div class="tight next"><button onclick="$('actual').close()">取消</button><button class="primary" onclick="saveActual()">保存实装</button></div></dialog>
 <dialog id="recordHistory"><h2>实装台账</h2><div class="tight next"><button onclick="exportLedger()">导出实装 CSV</button><button onclick="exportBackup()">完整备份</button><button onclick="$('file').click()">导入备份</button><button onclick="$('recordHistory').close()">关闭</button></div><p class="help">实装记录包含当时的柜型、规格、模拟和实数；复用只开新计划，不改旧记录。</p><div id="recordList"></div></dialog>
 <dialog id="bridgeDialog"><h2>跨缝横摆 · 理论候选</h2><div id="bridgeDetail" class="next"></div><button class="next" onclick="$('bridgeDialog').close()">关闭</button></dialog>
 <dialog id="lbForecastDialog" aria-labelledby="lbForecastTitle">
  <h2 id="lbForecastTitle">装柜前预排</h2>
- <p class="help">规格只录一次。这里可调整目标数量，试算不改原清单。</p>
- <form onsubmit="lbForecastTry(event)" oninput="lbForecastResult=null;$('lbForecastApply').hidden=true;$('lbForecastOutput').replaceChildren()">
+ <p class="help">按规格填写目标数量。留空沿用原数量，填 0 表示不装。试算不改原清单。</p>
+ <form onsubmit="lbForecastTry(event)" oninput="$('lbForecastOutput').replaceChildren()">
   <div id="lbForecastItems" class="lb-forecast-items"></div>
   <label class="next lb-forecast-focus">想看哪种还能装多少 <select id="lbForecastFocus"></select></label>
   <p class="help">测算这一种的可装量时，其他货固定为你填的目标数量，不减量。</p>
-  <div class="tight next lb-forecast-actions"><button type="submit" class="primary">试算目标数量</button><button id="lbForecastApply" type="button" hidden onclick="lbForecastCommit()">采用数量并设为必装</button><button type="button" onclick="$('lbForecastDialog').close()">关闭</button></div>
+  <div class="tight next lb-forecast-actions"><button type="submit" class="primary">试算目标数量</button><button type="button" onclick="$('lbForecastDialog').close()">关闭</button></div>
  </form>
  <div id="lbForecastOutput" class="next" aria-live="polite"></div>
 </dialog>
@@ -288,7 +313,7 @@ function blankItem(k){
 const sizeReady=a=>a.l>=5&&(a.type==='r'?a.d>=5:a.w>=5&&a.h>=5);
 function start(i=0){let a={...roll(),name:'演示卷布',n:620,l:145,d:28,e:0,kg:20.5,m:62,stack:11};
 return {kind:'40HQ',L:1203.2,W:235,H:270,dw:234,dh:258.5,limit:26500,rows:11,door:11,cols:2,anchor:1,boxmode:'gap',reserve:150,lockLayout:i===1?1:0,items:i===3?['r','b','p'].map(blankItem):i===2?[]:i===1?[{...a},{...box(),name:'吊牌箱 · 示例',n:48,stack:3}]:[a]}}
-let state=start(3),plan=null,view='iso',sel=-1,yaw=.48,pitch=.43,zoom=1;
+let state=start(2),plan=null,view='iso',sel=-1,yaw=.48,pitch=.43,zoom=1;
 const storage='roll-plan-v11';
 const fleet={
  '20GP':[589.8,235.2,239.3,234,228,28300],
@@ -435,7 +460,7 @@ function restoreBackup(d){
 let playing=0,animEvery=85,viewLayer=0,showHull=true;
 function stopReplay(){if(playing){clearInterval(playing);playing=0;}if($('replay'))$('replay').textContent='▶ 播放'}
 function replay(){
- if(!plan?.pieces.length)return;if(playing){stopReplay();return}
+ if(!lbDisplayPlan()?.pieces.length)return;if(playing){stopReplay();return}
  if(view==='face'){view='iso';sel=-1}
  viewLayer=0;$('layerNo').value=0;
  const slider=$('progress'), max=+slider.max;if(+slider.value>=max)slider.value=0;
@@ -493,7 +518,11 @@ try{let t=JSON.parse(localStorage.getItem(storage)||localStorage.getItem('roll-p
  const examples=starterItems();
  const oldBlank=t.items.length===3&&t.items.every((a,i)=>!a.n&&!a.required&&(!a.place||a.place==='auto')
    &&Object.entries(examples[i]).every(([key,v])=>key==='n'||a[key]===v));
- if(oldBlank)state=withLegacy({...t,items:['r','b','p'].map(blankItem)});
+ const blankTemplate=!localStorage.getItem('roll-v122-chooser')&&t.items.length===3&&t.items.every((a,i)=>{
+  const b=blankItem(['r','b','p'][i]);
+  return Object.entries(b).every(([key,v])=>a[key]===v)&&Object.keys(a).every(key=>Object.hasOwn(b,key));
+ });
+ if(oldBlank||blankTemplate)state=withLegacy({...t,items:[]});
  else if(!pristine||localStorage.getItem('roll-v18-opened'))state=withLegacy(t);
  }}catch{}
 const floor=x=>Math.floor(x+1e-8),sum=(a,f)=>a.reduce((s,t)=>s+f(t),0);
@@ -758,26 +787,89 @@ function inp(a,k,label,i='',step='any'){
  return '<label>'+label+'<input type="number" min="'+(layer?1:0)+'" '+(layer||rule?'max="'+max+'" ':'')+'step="'+(layer||rule?1:step)+'" data-key="'+k+'" data-i="'+i+'" value="'+(i!==''&&a[k]===0?'':a[k])+'"'+(rule?' aria-describedby="cap_'+k+'"':stack?' aria-label="'+label+'" aria-describedby="stackCap_'+i+'"':'')+'>'+(rule?'<small class="rulecap" id="cap_'+k+'" hidden></small>':stack?'<small class="rulecap" id="stackCap_'+i+'"></small>':'')+'</label>';
 }
 function choose(a,k,l,opts,i=''){return '<label>'+l+'<select data-key="'+k+'" data-i="'+i+'">'+opts.map(([v,n])=>'<option value="'+v+'" '+(v===a[k]?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'}
+const lbCargoTypes={r:'面料卷',b:'辅料箱',p:'托盘'};
+const lbCargoCodes={r:'R',b:'B',p:'P'};
+function lbCargoSection(k,indices,markup){
+ if(!indices.length)return '';
+ return '<section class="lb-cargo-section" id="lbCargo_'+k+'" aria-labelledby="lbCargoTitle_'+k+'"><div class="lb-cargo-heading"><h3 id="lbCargoTitle_'+k+'">'+lbCargoTypes[k]+'</h3><span class="sub" id="lbCargoCount_'+k+'" hidden><b data-user-text></b> <span>种规格</span></span><button type="button" class="btnlink" data-add-spec="'+k+'" onclick="add(\''+k+'\')">＋ 加一种规格</button></div>'+indices.map(i=>markup[i]).join('')+'</section>';
+}
+function lbCargoList(){
+ const t=state, chooser=$('lbCargoPicker');
+ for(const button of chooser.querySelectorAll('[data-cargo-choice]')){
+  const active=t.items.some(a=>a.type===button.dataset.cargoChoice);
+  button.dataset.selected=String(active);
+  const dot=button.querySelector('.lb-cargo-check');
+  dot.textContent=active?'✓':'＋';
+ }
+ $('lbCargoHint').hidden=!!t.items.length;
+}
+function lbCargoSpecLabels(){
+ const by={r:new Map(),b:new Map(),p:new Map()};
+ const ready=a=>sizeReady(a)&&lbGroupDimensions(a).every(Number.isFinite);
+ // Match printed R/B/P codes for active cargo; unused drafts get codes afterward.
+ for(const qty of [true,false])for(const a of state.items){
+  if(Boolean(a.n)!==qty||!ready(a))continue;
+  const specs=by[a.type],k=lbGroupKey(a);
+  if(!specs.has(k))specs.set(k,lbCargoCodes[a.type]+String(specs.size+1).padStart(2,'0'));
+ }
+ for(const [i,a] of state.items.entries()){
+  const node=$('lbCargoSpec_'+i);
+  if(!node)continue;
+  const good=ready(a);
+  if(!good){
+   if(node.dataset.spec){node.removeAttribute('data-user-text');node.dataset.spec='';node.textContent='待填尺寸';}
+   continue;
+  }
+  const specs=by[a.type],k=lbGroupKey(a);
+  const size=a.type==='r'?a.l+' × Ø'+a.d:[a.l,a.w,a.h].join(' × ');
+  const label=specs.get(k)+' · '+size+' cm';
+  if(node.dataset.spec!==label){node.dataset.userText='';node.dataset.spec=label;node.textContent=label;}
+ }
+ for(const [k,map] of Object.entries(by)){
+  const el=$('lbCargoCount_'+k);
+  if(el){el.hidden=!map.size;el.querySelector('b').textContent=String(map.size);}
+ }
+}
+function lbCargoChoose(k){
+ if(!Object.hasOwn(lbCargoTypes,k))return;
+ const section=$('lbCargo_'+k);
+ if(section){section.scrollIntoView({block:'start'});section.querySelector('input')?.focus({preventScroll:true});}
+ else add(k);
+}
+
 function controls(){
  let r=0,b=0,t=state;
  $('headerKind').textContent=t.kind==='custom'?'自定义柜':t.kind;
  $('containerChoice').innerHTML='<label>柜型 <select aria-label="柜型" onchange="selectContainer(this.value)">'+names.map(k=>'<option value="'+k+'" '+(t.kind===k?'selected':'')+'>'+(k==='custom'?'自定义':k)+'</option>').join('')+'</select></label>';
  $('profileChoice').innerHTML=profileSelect();$('profileStatus').textContent='';
- $('items').innerHTML=t.items.map((a,i)=>{
+ const markup=t.items.map((a,i)=>{
  let roll=a.type==='r',color=roll?palette[r++%palette.length]:a.type==='p'?palletColor:gold[b++%gold.length],f=(k,l)=>inp(a,k,l,i),yes=[[1,'允许'],[0,'禁用']];
- return '<div class="item"><div class="tools"><i class="dot" style="background:'+color+'"></i><input aria-label="名称" class="name" data-key="name" data-i="'+i+'" maxlength="42" value="'+esc(a.name)+'">'+(i?'<button class="del" title="上移" onclick="move('+i+')">↑</button>':'')+'<button class="del" title="移除" onclick="removeAt('+i+')">×</button></div><div class="grid next">'+f('n',unitOf(a)+'数')+(lbGroupedMode(t)?inp({...a,groupOrder:a.groupOrder??0},'groupOrder','组装入顺序（可留空）',i,'1'):'')+f('kg','毛重 / '+unitOf(a))+(roll?f('m','米 / 卷')+f('l','包装长度')+f('d','包装外径')+f('e','占位直径')+choose(a,'cross','横摆',yes,i)+choose(a,'stand','立摆',yes,i)+f('stack','最多叠层'):f('stack','最多叠层')+f('l',a.type==='p'?'托盘长':'箱长')+f('w',a.type==='p'?'托盘宽':'箱宽')+f('h',a.type==='p'?'托盘高':'箱高')+choose(a,'rot','水平转向',yes,i))+'<div class="wide">'+choose({...a,required:a.required??0},'required','装柜要求',[[0,'可以减量'],[1,'必须装足']],i)+'</div>'+(roll?'':'<div class="wide">'+choose({...a,place:a.place??'auto'},'place','摆放位置',[['auto','自动推荐'],['head','柜头（远离柜门）'],['mid','柜中'],['tail','柜尾（靠近柜门）']],i)+'</div>')+(a.type==='p'?'<div class="wide">'+choose({...a,side:a.side??'auto'},'side','托盘横向摆法',[['auto',sideName.auto],['edges',sideName.edges],['together',sideName.together]],i)+'</div><div class="wide">'+choose({...a,topLoad:a.topLoad??0},'topLoad','托盘顶部是否可压货',[[0,'不可压货'],[1,'可压货（按确认的承重）']],i)+'</div>'+(a.topLoad?'<div class="wide">'+inp({...a,topKg:a.topKg??0},'topKg','每托顶部允许承重 kg',i)+'</div><div class="wide">'+choose({...a,linkedTop:a.linkedTop??1},'linkedTop','托盘上方承托方式',[[1,'按名义找平联排（理论）'],[0,'只按单托承托']],i)+'</div><div class="wide">'+inp({...a,topLayers:a.topLayers??1},'topLayers','托盘上方布卷最多叠层',i)+'<small id="topCap_'+i+'" class="rulecap"></small></div>':''):'')+'</div>'+(roll?'<div class="sub">占位直径填 0 沿用外径。仅在有现场依据时调小。</div>':a.type==='p'?'<div class="sub">带货托盘填含货外尺寸和总毛重。顶部默认不可压货。顶部可压并填了限重才计算。默认同高、连续托面按找平联排；现场可按实际平整度降层。出现支撑断开或悬空时不跨托。</div>':'')+'<div class="row"><div class="sub" id="row'+i+'"></div><div class="tight">'+'<button class="btnlink" onclick="rememberProfile('+i+')">存'+profileKind[a.type]+'档案</button>'+'<button class="btnlink" onclick="showTrial('+i+')">单品试满</button></div></div></div>'}).join('')||'<p class="help">从下方添加一批货物，或从 Excel 粘贴。</p>';
+ return '<div class="item" id="lbCargoItem_'+i+'"><div class="tools"><i class="dot" style="background:'+color+'"></i><input aria-label="名称" class="name" data-key="name" data-i="'+i+'" maxlength="42" value="'+esc(a.name)+'">'+(t.items.slice(0,i).some(x=>x.type===a.type)?'<button class="del" title="上移" onclick="move('+i+')">↑</button>':'')+'<button class="del" title="移除" onclick="removeAt('+i+')">×</button></div><span class="lb-cargo-spec" id="lbCargoSpec_'+i+'">待填尺寸</span><div class="grid next">'+f('n',unitOf(a)+'数')+(lbGroupedMode(t)?inp({...a,groupOrder:a.groupOrder??0},'groupOrder','组装入顺序（可留空）',i,'1'):'')+f('kg','毛重 / '+unitOf(a))+(roll?f('m','米 / 卷')+f('l','包装长度')+f('d','包装外径')+f('e','占位直径')+choose(a,'cross','横摆',yes,i)+choose(a,'stand','立摆',yes,i)+f('stack','最多叠层'):f('stack','最多叠层')+f('l',a.type==='p'?'托盘长':'箱长')+f('w',a.type==='p'?'托盘宽':'箱宽')+f('h',a.type==='p'?'托盘高':'箱高')+choose(a,'rot','水平转向',yes,i))+'<div class="wide">'+choose({...a,required:a.required??0},'required','装柜要求',[[0,'可以减量'],[1,'必须装足']],i)+'</div>'+(roll?'':'<div class="wide">'+choose({...a,place:a.place??'auto'},'place','摆放位置',[['auto','自动推荐'],['head','柜头（远离柜门）'],['mid','柜中'],['tail','柜尾（靠近柜门）']],i)+'</div>')+(a.type==='p'?'<div class="wide">'+choose({...a,side:a.side??'auto'},'side','托盘横向摆法',[['auto',sideName.auto],['edges',sideName.edges],['together',sideName.together]],i)+'</div><div class="wide">'+choose({...a,topLoad:a.topLoad??0},'topLoad','托盘顶部是否可压货',[[0,'不可压货'],[1,'可压货（按确认的承重）']],i)+'</div>'+(a.topLoad?'<div class="wide">'+inp({...a,topKg:a.topKg??0},'topKg','每托顶部允许承重 kg',i)+'</div><div class="wide">'+choose({...a,linkedTop:a.linkedTop??1},'linkedTop','托盘上方承托方式',[[1,'按名义找平联排（理论）'],[0,'只按单托承托']],i)+'</div><div class="wide">'+inp({...a,topLayers:a.topLayers??1},'topLayers','托盘上方布卷最多叠层',i)+'<small id="topCap_'+i+'" class="rulecap"></small></div>':''):'')+'</div>'+(roll?'<div class="sub">占位直径填 0 沿用外径。仅在有现场依据时调小。</div>':a.type==='p'?'<div class="sub">带货托盘填含货外尺寸和总毛重。顶部默认不可压货。顶部可压并填了限重才计算。默认同高、连续托面按找平联排；现场可按实际平整度降层。出现支撑断开或悬空时不跨托。</div>':'')+'<div class="row"><div class="sub" id="row'+i+'"></div><div class="tight">'+'<button class="btnlink" onclick="rememberProfile('+i+')">存'+profileKind[a.type]+'档案</button>'+'<button class="btnlink" onclick="showTrial('+i+')">单品试满</button></div></div></div>'});
+ $('items').innerHTML=Object.keys(lbCargoTypes).map(k=>lbCargoSection(k,t.items.flatMap((a,i)=>a.type===k?[i]:[]),markup)).join('');
+ lbCargoList();
  $('options').innerHTML='<div class="grid next">'+inp(t,'rows','主体层数')+inp(t,'door','门口层数')+inp(t,'cols','横摆列上限')+'</div><div class="tight next"><label><input type="checkbox" data-key="anchor" data-i="" '+(t.anchor?'checked':'')+'> 末排贴门，留出中间空隙</label></div><div class="next">'+choose(t,'boxmode','辅料区　',[['gap','末排前间隙补箱'],['auto','纸箱／托盘优先 · 自动划区'],['manual','手动限定柜头长度']])+'</div>'+(t.boxmode!=='manual'?'<label class="tight next"><input type="checkbox" data-key="lockLayout" data-i="" '+(t.lockLayout?'checked':'')+'> 锁定当前辅料区</label>':'')+(t.boxmode==='manual'?'<div class="grid next"><div class="w2">'+inp(t,'reserve','柜头预留长度 cm')+'</div></div>':'')+(t.boxmode==='gap'?'<label class="tight next"><input type="checkbox" data-key="crossFirst" data-i="" '+(t.crossFirst?'checked':'')+'> 夹缝先横摆布卷，再补辅料箱</label>':'')+'<p class="help">输入框会按当前柜型、货物和剩余夹缝限制可填值。每种箱或托盘可固定柜头、柜中、柜尾，也可交给系统。下拉区和锁定仅用于未指定位置的货。</p>';
- $('options').insertAdjacentHTML('beforeend','<label class="tight next"><input type="checkbox" data-key="groupMode" data-i="" '+(lbGroupedMode(t)?'checked':'')+'> 按规格分区</label>'+(lbGroupedMode(t)?'<p class="help">编号小的组先从柜头装；不填按货物列表。同一种货、同一外包装规格的组内只需填一次。</p><p class="help">分区模式从柜头顺排，不使用末排贴门和夹缝设置。</p>':''));
+ $('lbCargoGroupQuick').innerHTML=choose({...t,groupMode:t.groupMode??'off'},'groupMode','排布方式',[['off','自由排布'],['size','按规格分区']]);
+ $('lbCargoGroupHint').innerHTML=(lbGroupedMode(t)?'<p class="help">编号小的组先从柜头装；不填按货物列表。同一种货、同一外包装规格的组内只需填一次。</p><p class="help">分区模式从柜头顺排，不使用末排贴门和夹缝设置。</p>':'');
  $('dims').innerHTML='<div class="grid next">'+inp(t,'L','内长')+inp(t,'W','内宽')+inp(t,'H','内高')+inp(t,'dw','门洞宽')+inp(t,'dh','门洞高')+'<div class="w2">'+inp(t,'limit','货重上限 kg')+'</div></div>';
 }
 function refresh(){controls();update()}
 function samples(){$('sample').showModal()}
 function preset(i){const previous=state;state=start(i);if(i!==0){for(const k of ['kind','L','W','H','dw','dh','limit'])state[k]=previous[k];}$('sample').close();view='iso';refresh()}
-function add(k){if(state.items.length>=60)return;state.items.push(blankItem(k));refresh();document.querySelector('.item:last-child').scrollIntoView({block:'nearest'})}
-function move(i){[state.items[i],state.items[i-1]]=[state.items[i-1],state.items[i]];refresh()}
+function add(k){
+ if(!Object.hasOwn(lbCargoTypes,k))return;
+ if(state.items.length>=60)return alert('最多录入 60 种。');
+ const i=state.items.length;state.items.push(blankItem(k));refresh();
+ const row=$('lbCargoItem_'+i);row.scrollIntoView({block:'nearest'});
+ row.querySelector('input[data-key="n"]')?.focus({preventScroll:true});
+}
+function move(i){
+ const items=state.items,k=items[i]?.type;
+ if(!k)return;
+ for(let j=i-1;j>=0;j--)if(items[j].type===k){[items[i],items[j]]=[items[j],items[i]];refresh();break;}
+}
 function removeAt(i){state.items.splice(i,1);refresh()}
 $('edit').addEventListener('input',e=>{let t=e.target,{key:k,i}=t.dataset;if(!k)return;
- if(k==='groupMode'){state.groupMode=t.checked?'size':'off';refresh();return;}
+ if(k==='groupMode'){state.groupMode=t.value==='size'?'size':'off';refresh();return;}
  if(k==='groupOrder'){if(t.validity.badInput||(+t.value&&!Number.isInteger(+t.value))||+t.value<0||+t.value>9999)return;state.items[+i].groupOrder=+t.value;update();return;}
  if((i===''&&boundedRules.includes(k))||k==='stack'||k==='topLayers'){
    if(t.disabled||t.validity.badInput||!Number.isFinite(+t.value))return;
@@ -1285,7 +1377,31 @@ function recommendPlan(t, testCandidate){
  return best;
 }
 // Quantity trials share the exact settings/solver, but do not mutate the active plan.
-let lbForecastSnapshot=null,lbForecastResult=null;
+let lbForecastSnapshot=null,lbForecastResult=null,lbTrialView=null,lbUsedPlanKey=null;
+const lbDisplayPlan=()=>lbTrialView?.p??plan;
+function lbSimStage(){
+ const trial=!!lbTrialView, main=!trial&&lbUsedPlanKey===JSON.stringify(state);
+ $('lbSimIntro').hidden=trial||main;
+ $('lbSimTrial').hidden=!trial;
+ $('lbSimMainBefore').hidden=trial||!main;
+ $('lbSimMainAfter').hidden=trial||!main;
+ $('lbSimCanvas').hidden=!trial&&!main;
+ $('flow').hidden=trial;
+}
+function lbTrialShow(result,snapshot,ns,draft,focus,out){
+ lbTrialView={p:result.p,key:snapshot.key,draft,focus};
+ lbForecastResult=result.ok&&ns.some(n=>n>0)?{snap:snapshot,ns}:null;
+ $('lbTrialAdopt').hidden=!lbForecastResult;
+ $('lbTrialSummary').replaceChildren(...out.childNodes);
+ $('lbForecastDialog').close();stopReplay();view='iso';sel=-1;gapFocus=false;viewLayer=0;
+ $('layerNo').value=0;$('layerNo').max=result.p.pieces.reduce((m,p)=>Math.max(m,layers(p)),0);
+ $('progress').max=result.p.pieces.length;$('progress').value=result.p.pieces.length;
+ $('key').innerHTML=result.p.arr.filter(a=>a.n).map(a=>'<span>'+dot(a)+'</span>').join('');
+ $('gapPanel').hidden=true;lbSimStage();mobileTab('calc');draw();
+}
+function lbTrialBack(){
+ lbTrialView=null;lbForecastResult=null;update();mobileTab('edit');
+}
 const lbForecastBound=6000;
 const lbForecastSolver=t=>lbGroupedMode(t)?lbGroupPlan(t):recommendPlan(t);
 function lbForecastTrial(t,ns){
@@ -1331,36 +1447,45 @@ function lbForecastCapacity(t,ns,i,solve=lbForecastTrial){
  return {best};
 }
 const lbForecastTr=s=>window.loadboxText?.(s)??s;
-function lbForecastOpen(){
+function lbForecastOpen(again=false){
  const t=JSON.parse(JSON.stringify(state)), area=$('lbForecastItems'), selector=$('lbForecastFocus');
- lbForecastSnapshot={key:JSON.stringify(state),t};lbForecastResult=null;
- area.replaceChildren();selector.replaceChildren();$('lbForecastApply').hidden=true;
+ const prior=again&&lbTrialView?.key===JSON.stringify(state)?lbTrialView:null;
+ lbForecastSnapshot={key:JSON.stringify(state),t};
+ area.replaceChildren();selector.replaceChildren();
  const rows=t.items.map((a,i)=>({a,i})).filter(({a})=>sizeReady(a)&&a.kg>0&&a.stack!==0);
  if(!rows.length)return alert('请先录入至少一种货物的包装外尺寸、单件毛重和叠层。');
- for(const {a,i} of rows){
-  const id='lbForecastN'+i, label=document.createElement('label'), desc=document.createElement('span'), input=document.createElement('input');
-  const dimensions=a.type==='r'?a.l+' × Ø'+a.d:[a.l,a.w,a.h].join(' × ');
-  desc.dataset.userText='';desc.textContent=a.name+' · '+dimensions+' cm';label.htmlFor=id;
-  input.id=id;input.type='number';input.min='0';input.max='999999';input.step='1';input.value=a.n;input.inputMode='numeric';input.dataset.forecastItem=i;
-  label.append(desc,input);area.append(label);
-  const option=document.createElement('option');option.value=i;option.dataset.userText='';option.textContent=(i+1)+'. '+a.name+' · '+dimensions+' cm';selector.append(option);
+ for(const [k,title] of Object.entries(lbCargoTypes)){
+  const members=rows.filter(x=>x.a.type===k);
+  if(!members.length)continue;
+  const group=document.createElement('fieldset'),heading=document.createElement('legend');
+  heading.textContent=title;group.className='lb-forecast-kind';group.append(heading);area.append(group);
+  const options=document.createElement('optgroup');
+  options.label=lbForecastTr(title);selector.append(options);
+  for(const {a,i} of members){
+   const id='lbForecastN'+i, label=document.createElement('label'), desc=document.createElement('span'), input=document.createElement('input');
+   const dimensions=a.type==='r'?a.l+' × Ø'+a.d:[a.l,a.w,a.h].join(' × ');
+   desc.dataset.userText='';desc.textContent=a.name+' · '+dimensions+' cm';label.htmlFor=id;
+   input.id=id;input.type='number';input.min='0';input.max='999999';input.step='1';input.value=prior?.draft[i]??'';input.inputMode='numeric';input.dataset.forecastItem=i;
+   label.append(desc,input);group.append(label);
+   const option=document.createElement('option');option.value=i;option.dataset.userText='';option.textContent=a.name+' · '+dimensions+' cm';options.append(option);
+  }
  }
- if(rows.length===1)selector.value=rows[0].i;
+ if(prior)selector.value=prior.focus;else if(rows.length===1)selector.value=rows[0].i;
  $('lbForecastOutput').replaceChildren();$('lbForecastDialog').showModal();
 }
 function lbForecastTry(event){
  event?.preventDefault();
- const snap=lbForecastSnapshot, out=$('lbForecastOutput'), apply=$('lbForecastApply');
+ const snap=lbForecastSnapshot, out=$('lbForecastOutput');
  if(!snap)return;
- apply.hidden=true;lbForecastResult=null;out.replaceChildren();
+ out.replaceChildren();
  const line=(tag,txt,cls)=>{const node=document.createElement(tag);node.textContent=txt;if(cls)node.className=cls;out.append(node);return node};
  const input=[...$('lbForecastItems').querySelectorAll('input')];
  if(input.some(x=>!x.checkValidity()))return line('p','数量须为 0–999999 的整数。','warn');
  const t=snap.t, ns=t.items.map(a=>a.n), i=Number($('lbForecastFocus').value);
- for(const x of input)ns[+x.dataset.forecastItem]=Number(x.value);
+ for(const x of input)if(x.value!=='')ns[+x.dataset.forecastItem]=Number(x.value);
  const p=lbForecastTrial(t,ns);
  if(p.error)return line('p',p.error,'warn');
- line('strong',p.ok?'目标数量已全部排入':'本次没有排入全部目标数量',p.ok?'good':'warn');
+ line('strong',ns.every(n=>n===0)?'未设目标数量，下方仍可查看估算可装量。':p.ok?'目标数量已全部排入':'本次没有排入全部目标数量',p.ok?'good':'warn');
  const body=t.items.map((a,j)=>({a,j})).filter(({a,j})=>a.n||ns[j]||j===i).map(({a,j})=>[
   '<span data-user-text>'+esc(a.name+' · '+(a.type==='r'?a.l+' × Ø'+a.d:[a.l,a.w,a.h].join(' × '))+' cm')+'</span>',
   fmt(a.n)+' <span>'+unitOf(a)+'</span>',fmt(ns[j]),fmt(p.counts[j]),fmt(ns[j]-p.counts[j])
@@ -1375,18 +1500,15 @@ function lbForecastTry(event){
  line('p','沿用本柜的尺寸、限重和装柜规则。这个数字是已找到排法的估算，不是理论最大值；没有排下也不代表一定装不下。','help');
  const v=spaceEstimate(t,p.p);
  line('p',lbForecastTr('目标排布估算：')+' '+fmt(p.p.used,1)+' kg · '+fmt(v.loaded,2)+' m³ · '+fmt(v.rate,1)+'%','help');
- if(p.ok&&ns.some((n,j)=>n!==t.items[j].n)){
-  lbForecastResult={snap,ns};apply.hidden=false;
- }
+ const draft=Object.fromEntries(input.map(x=>[x.dataset.forecastItem,x.value]));
+ lbTrialShow(p,snap,ns,draft,i,out);
 }
 function lbForecastCommit(){
  const r=lbForecastResult;
- if(!r||r.snap!==lbForecastSnapshot||r.snap.key!==JSON.stringify(state)){
-  $('lbForecastDialog').close();return alert('当前清单已变更，请重新打开预排。');
- }
+ if(!r||r.snap.key!==JSON.stringify(state))return alert('当前清单已变更，请重新打开预排。');
  state.items=state.items.map((a,i)=>({...a,n:r.ns[i],required:r.ns[i]>0?1:a.required}));
- $('lbForecastDialog').close();sel=-1;refresh();
- if(window.matchMedia('(max-width:780px)').matches)mobileTab('calc');
+ lbUsedPlanKey=JSON.stringify(state);lbTrialView=null;lbForecastResult=null;sel=-1;refresh();
+ lbUsedPlanKey=JSON.stringify(state);lbSimStage();mobileTab('calc');draw();
 }
 
 let recCopy='';
@@ -1727,12 +1849,13 @@ window.loadboxActiveCandidateLabel=()=>{
 };
 
 function update(){
- stopReplay();viewLayer=0;$('layerNo').value=0;
+ if(lbTrialView?.key!==JSON.stringify(state)){lbTrialView=null;lbForecastResult=null;}
+ lbSimStage();stopReplay();viewLayer=0;$('layerNo').value=0;lbCargoSpecLabels();
  if([state.L,state.W,state.H].every(x=>Number.isFinite(x)&&x>0)){syncItemStacks();syncTopLayers();}
  let msg=valid(state);$('alert').textContent=msg;const hint=$('mobileValidation');hint.textContent=msg;hint.hidden=!msg;
  if(msg){plan=null;lbGroupRender(null);lbComparison=null;lbRenderComparison();renderVolumes(null);$('gapPanel').hidden=true;$('recommend').hidden=true;$('stats').innerHTML='<div>请检查输入</div>';for(let k of ['parts','key','flow','zones','out','compare','prog','direction'])$(k).innerHTML='';$('progress').max=0;$('status').textContent='待修正';document.querySelectorAll('[id^=row]').forEach(x=>x.textContent='');draw();return}
  let p=plan=lbActivePlan(state);lbGroupRender(p);lbRenderComparison();renderVolumes(p);syncRuleInputs(p);gapSummary(p);renderRecommendation(p);let {pieces,groups,used,arr,rolls,boxes,gap,linear}=p,rl=sum(rolls,loaded),bl=sum(boxes,loaded),nr=sum(rolls,a=>a.n),nb=sum(boxes,a=>a.n);
- try{localStorage.setItem(storage,JSON.stringify(state));localStorage.setItem('roll-v18-opened','1');$('status').textContent='本机已暂存'}catch{$('status').textContent='请手动保存'}
+ try{localStorage.setItem(storage,JSON.stringify(state));localStorage.setItem('roll-v18-opened','1');localStorage.setItem('roll-v122-chooser','1');$('status').textContent='本机已暂存'}catch{$('status').textContent='请手动保存'}
  $('stats').innerHTML=[['装入布卷 / 需求',fmt(rl)+' / '+fmt(nr),rl<nr],[boxes.some(a=>a.type==='p')?'箱／托盘 / 需求':'装入纸箱 / 需求',fmt(bl)+' / '+fmt(nb),bl<nb],['货物毛重 · kg',fmt(used,1)],['剩余货重额度 · kg',fmt(Math.max(0,state.limit-used),1)]].map(([l,v,red])=>'<div><span>'+l+'</span><strong class="'+(red?'warn':'good')+'">'+v+'</strong></div>').join('');
  const itemVolumes=spaceEstimate(state,p).by;
  $('out').innerHTML=table(['品名','装柜要求','需求','本柜','余货','装入米数','毛重 kg','装货估算 m³'],arr.map(a=>{
@@ -1741,7 +1864,7 @@ function update(){
  $('row'+a.id).innerHTML+='<br>'+ (!sizeReady(a)?'待填写包装尺寸':a.type==='r'?'纵摆上限：主体 '+rollSlots(state,a,Math.min(state.rows,cap)).h+' 层 / 门排 '+rollSlots(state,a,Math.min(state.door,cap),state.dh).h+' 层'+(is样例(a)?'（样例 现场封顶 11）':''):'单垛上限：'+Math.min(stackLimit(a),floor(state.H/a.h))+' 层');
  return [dot(a),a.required?(a.left?'<b class="warn">必装未足</b>':'必须装足'):'可以减量',fmt(a.n)+u,fmt(loaded(a)),'<b class="'+(a.left?'warn':'good')+'">'+fmt(a.left)+'</b>',a.type==='r'&&a.m?fmt(a.m*loaded(a),1):'—',fmt(a.kg*loaded(a),1),fmt(itemVolumes.get(a.id)??0,3)]}));
  $('compare').textContent='布料米数按每卷平均值估算，未填米数显示为 —。新规格请用外包装实测尺寸。';
- $('flow').textContent=(nr+nb===0?'请添加货物。':nr===rl&&nb===bl?'本方案全部排入。':'待安排 '+(nr-rl)+' 卷、'+(nb-bl)+(boxes.some(a=>a.type==='p')?' 件箱／托盘。':' 箱。'))+' '+(p.placementMode==='grouped'?'分区模式从柜头顺排，不使用末排贴门和夹缝设置。':p.placementMode==='zoned'?'箱／托盘已按选位排布。':(p.gapBoxes?'末排前补装 '+p.gapBoxes+' 件；':'独立占长 '+fmt(p.bx,1)+' cm；')+'纵摆后空隙 '+fmt(gap,1)+' cm，补装后整宽空段 '+fmt(linear,1)+' cm。')+p.warnings.join('。');
+ $('flow').textContent=(nr+nb===0?(state.items.length?'请添加货物。':'请先选择物料。'):nr===rl&&nb===bl?'本方案全部排入。':'待安排 '+(nr-rl)+' 卷、'+(nb-bl)+(boxes.some(a=>a.type==='p')?' 件箱／托盘。':' 箱。'))+' '+(p.placementMode==='grouped'?'分区模式从柜头顺排，不使用末排贴门和夹缝设置。':p.placementMode==='zoned'?'箱／托盘已按选位排布。':(p.gapBoxes?'末排前补装 '+p.gapBoxes+' 件；':'独立占长 '+fmt(p.bx,1)+' cm；')+'纵摆后空隙 '+fmt(gap,1)+' cm，补装后整宽空段 '+fmt(linear,1)+' cm。')+p.warnings.join('。');
  $('zones').innerHTML=table(['区域','柜头起点 cm','占长 cm','数量','排法'],groups.map(g=>[esc(g.label),fmt(g.x,1),fmt(g.len,1),g.n,esc(g.note)]));
  $('key').innerHTML=arr.map(a=>'<span>'+dot(a)+(a.type==='p'&&a.n?' · <b class="'+(topOK(a)?'good':'warn')+'">'+esc(topText(a))+'</b>':'')+'</span>').join('');$('progress').max=pieces.length;$('progress').value=pieces.length;$('layerNo').max=pieces.reduce((m,p)=>Math.max(m,layers(p)),0);
  if(sel>=groups.length)sel=-1;if(view==='face'&&sel<0&&groups.length)sel=0;
@@ -1778,7 +1901,7 @@ function savePlan(){if(plan)download('配柜方案.json',JSON.stringify(state,nu
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let t=JSON.parse(await f.text());if(t?.schema==='rollworkbench-2'){restoreBackup(t);return}if(valid(t))throw Error();state=withLegacy(t);refresh()}catch{alert('请打开由本工具保存的有效 JSON 方案。')}e.target.value=''};
 function pasteIn(){let data=[],lines=$('raw').value.trim().split(/\r?\n/);for(let [i,s] of lines.entries()){let [k,name,n,l,w,u,v,j]=s.split(/[\t,，]/).map(x=>x.trim());k=({roll:'卷',carton:'箱',box:'箱',pallet:'托'})[k.toLowerCase()]??k;let a=k==='卷'?{...roll(),name,n:+n,l:+l,d:+w,kg:+u,m:+v||0}:k==='箱'?{...box(),name,n:+n,l:+l,w:+w,h:+u,kg:+v,stack:+j}:['托','托盘'].includes(k)?{...pallet(),name,n:+n,l:+l,w:+w,h:+u,kg:+v,stack:j?+j:1}:null;if(!a||valid({...state,items:[a]})||(k==='卷'&&v&&!Number.isFinite(+v))){$('err').textContent='第 '+(i+1)+' 行格式或尺寸错误，请对照上方列序。';return}data.push(a)}
  if(state.items.length+data.length>60){$('err').textContent='最多 60 种货物。';return}state.items.push(...data);$('raw').value='';$('err').textContent='';$('paste').close();refresh()}
-function csv(){if(!plan)return;const v=spaceEstimate(state,plan);let m=[['柜内体积 m³','装货估算 m³','体积利用率'],[+v.container.toFixed(3),+v.loaded.toFixed(3),fmt(v.rate,1)+'%'],[],['品名','单位','装柜要求','需求','装入','余货','装入米数','装入毛重kg','装货估算 m³'],...plan.arr.map(a=>[a.name,unitOf(a),a.required?'必须装足':'可以减量',a.n,loaded(a),a.left,a.type==='r'&&a.m?+(loaded(a)*a.m).toFixed(2):'',+(loaded(a)*a.kg).toFixed(2),+((v.by.get(a.id)??0).toFixed(3))]),[],['序号','品名','区域','方向','距柜头cm','距侧壁cm','离地cm','占长cm','占宽cm','占高cm','单件kg'],...plan.pieces.map((p,i)=>[i+1,p.a.name,plan.groups[p.g].label,{x:'纵摆',y:'横摆',z:'立摆',b:p.a.type==='p'?'托盘':'纸箱'}[p.dir],...[p.x,p.y,p.z,p.dx,p.dy,p.dz,p.a.kg].map(x=>+x.toFixed(3))])];download('配载明细.csv','\ufeff'+m.map(r=>r.map(v=>'"'+(typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'":"")+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+function csv(){if(lbTrialView)return alert('先采用试算数量，再导出或打印正式方案。');if(!plan)return;const v=spaceEstimate(state,plan);let m=[['柜内体积 m³','装货估算 m³','体积利用率'],[+v.container.toFixed(3),+v.loaded.toFixed(3),fmt(v.rate,1)+'%'],[],['品名','单位','装柜要求','需求','装入','余货','装入米数','装入毛重kg','装货估算 m³'],...plan.arr.map(a=>[a.name,unitOf(a),a.required?'必须装足':'可以减量',a.n,loaded(a),a.left,a.type==='r'&&a.m?+(loaded(a)*a.m).toFixed(2):'',+(loaded(a)*a.kg).toFixed(2),+((v.by.get(a.id)??0).toFixed(3))]),[],['序号','品名','区域','方向','距柜头cm','距侧壁cm','离地cm','占长cm','占宽cm','占高cm','单件kg'],...plan.pieces.map((p,i)=>[i+1,p.a.name,plan.groups[p.g].label,{x:'纵摆',y:'横摆',z:'立摆',b:p.a.type==='p'?'托盘':'纸箱'}[p.dir],...[p.x,p.y,p.z,p.dx,p.dy,p.dz,p.a.kg].map(x=>+x.toFixed(3))])];download('配载明细.csv','\ufeff'+m.map(r=>r.map(v=>'"'+(typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'":"")+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')}
 
 const cv=$('cv'),ctx=cv.getContext('2d');let chips='',drag=null;
 function resetView(){gapFocus=false;yaw=.48;pitch=.43;zoom=1;view='iso';sel=-1;draw()}
@@ -1793,6 +1916,7 @@ cv.onlostpointercapture=cv.onpointerup=()=>drag=null;
 cv.ondblclick=resetView;
 function shade(color,k){let n=parseInt(color.slice(1),16);return 'rgb('+[16,8,0].map(b=>Math.round(Math.min(255,((n>>b)&255)*k))).join(',')+')'}
 function draw(){
+ const plan=lbDisplayPlan();
  let w=cv.clientWidth,h=cv.clientHeight,ratio=Math.min(window.devicePixelRatio||1,2);
  if(!w)return;if(cv.width!==Math.round(w*ratio)||cv.height!==Math.round(h*ratio)){cv.width=Math.round(w*ratio);cv.height=Math.round(h*ratio)}
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);if(!plan)return;
@@ -2126,6 +2250,7 @@ window.addEventListener('resize',draw);if(syncSavedProfiles())persistDb();refres
       '<div class="lb-onsite"><b>'+text(bi('现场调整（可填代号、位置和改动）','On-site adjustments (code, position and change)'))+'</b><span aria-hidden="true"></span><span aria-hidden="true"></span></div></div></article>';
   }
   function openSheet() {
+    if(lbTrialView)return alert('先采用试算数量，再导出或打印正式方案。');
     if (!plan || !state) {alert(bi('请先录入货物并计算排布。','Enter cargo and calculate a plan first.')); return;}
     slot('print').textContent=bi('打印 / 存成 PDF','Print / Save as PDF');
     slot('close').textContent=bi('关闭','Close');
@@ -2160,7 +2285,27 @@ window.addEventListener('resize',draw);if(syncSavedProfiles())persistDb();refres
 </script>
 <script>
 (()=>{
-const pairs=`装柜前预排|Pre-load quantity check
+const pairs=`排布方式|Layout mode
+自由排布|Flexible layout
+先选柜型和排布方式，再录物料。点「试算」后自动显示这次的模拟。|Choose a container and layout mode, then enter cargo. The check opens its simulation automatically.
+试算模拟|Trial simulation
+调整试算|Adjust trial
+返回原清单|Back to cargo list
+采用目标数量|Apply target quantities
+试算结果和模拟未改动原清单。|The trial and simulation did not change the cargo list.
+先采用试算数量，再导出或打印正式方案。|Apply the trial quantities before exporting or printing a working plan.
+按规格填写目标数量。留空沿用原数量，填 0 表示不装。试算不改原清单。|Enter target quantities by size. Leave blank to keep the original quantity, or enter 0 to skip it. Trials do not edit the cargo list.
+未设目标数量，下方仍可查看估算可装量。|No target set. See the estimated capacity below.
+本柜装什么？|What goes in this container?
+选择物料类别|Choose cargo categories
+只选这柜要装的物料；混装就选多类。|Choose only what goes in this container. Select more than one category for mixed cargo.
+种规格|sizes
+待填尺寸|Enter dimensions
+＋ 加一种规格|＋ Add a size
+新建（先选物料）|New plan (choose cargo)
+先选物料，再填包装尺寸。填好后点「装柜前预排」。|Choose cargo, enter package sizes, then tap Pre-load quantity check.
+请先选择物料。|Choose a cargo category first.
+装柜前预排|Pre-load quantity check
 规格只录一次。这里可调整目标数量，试算不改原清单。|Enter specifications once. Change target quantities here without editing your cargo list.
 请先录入至少一种货物的包装外尺寸、单件毛重和叠层。|Enter the outer package size, gross unit weight and stacking limit for at least one item first.
 想看哪种还能装多少|Estimate capacity for
