@@ -1,0 +1,14 @@
+{
+  "name": "cargo-loading-workbench",
+  "version": "1.17.0",
+  "private": true,
+  "description": "装柜预排、空间利用率和可选的私人双端同步",
+  "license": "MIT",
+  "type": "module",
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node test.mjs",
+    "start": "npm run build && node dev.mjs"
+  }
+}

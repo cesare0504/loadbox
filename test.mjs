@@ -1,0 +1,45 @@
+import {DatabaseSync} from 'node:sqlite';
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import site from './dist/server/index.js';
+const sql=new DatabaseSync(':memory:');sql.exec('PRAGMA foreign_keys=ON');
+sql.exec((await readFile('schema.sql','utf8')).replaceAll('--> statement-breakpoint',''));
+const DB={prepare(statement){return {bind(...args){const p=sql.prepare(statement);return {
+ async first(){return p.get(...args)},async run(){return {meta:{changes:Number(p.run(...args).changes)}}}
+}}}},async batch(q){sql.exec('BEGIN');try{const a=[];for(const x of q)a.push(await x.run());sql.exec('COMMIT');return a}catch(e){sql.exec('ROLLBACK');throw e}}};
+const snap=label=>({schema:'rollworkbench-2',state:{items:[],label},db:{profiles:[],records:[]}});
+const ctx={DB};
+const call=async(path,method='GET',data,token)=>{
+ const headers={'CF-Connecting-IP':'192.0.2.2',...(token?{Authorization:'Bearer '+token}:{})};
+ const r=await site.fetch(new Request('https://cargo.test/api/sync/'+path,{method,headers,body:data?JSON.stringify(data):undefined}),ctx);
+ return {status:r.status, ...await r.json()};
+};
+const page=await site.fetch(new Request('https://cargo.test/'),ctx);
+const html=await page.text();
+assert.equal(page.status,200);assert.ok(html.includes('私人资料库'));assert.ok(!html.includes('历史校准'));
+assert.equal((await call('state')).status,401);
+const host=await call('create','POST',{snapshot:snap('desktop')});
+assert.equal(host.status,201);
+const other=await call('create','POST',{snapshot:snap('other vault')});
+const pc=await call('code','POST',{},host.token);
+assert.match(pc.code,/^\d{6}$/);
+const phone='abcd'.repeat(16);
+const claim=await call('claim','POST',{code:pc.code,token:phone});
+assert.equal(claim.status,200);assert.equal((await call('state','GET',undefined,phone)).status,401);
+assert.equal((await call('pair?code='+pc.code,'GET',undefined,other.token)).status,404);
+assert.equal((await call('approve','POST',{code:pc.code,finger:claim.finger},other.token)).status,404);
+assert.equal((await call('approve','POST',{code:pc.code,finger:claim.finger},host.token)).status,200);
+assert.equal((await call('claim','POST',{code:pc.code,token:'beef'.repeat(16)})).status,404);
+assert.equal((await call('state','GET',undefined,phone)).snapshot.state.label,'desktop');
+assert.equal((await call('state','PUT',{rev:1,snapshot:snap('phone edit')},phone)).status,200);
+assert.equal((await call('state','GET',undefined,host.token)).snapshot.state.label,'phone edit');
+assert.equal((await call('state','PUT',{rev:1,snapshot:snap('stale edit')},host.token)).status,409);
+assert.equal((await call('state','PUT',{rev:2,snapshot:snap('desktop edit')},host.token)).status,200);
+assert.equal((await call('state','GET',undefined,phone)).snapshot.state.label,'desktop edit');
+assert.equal((await call('state','GET',undefined,other.token)).snapshot.state.label,'other vault');
+assert.equal((await call('vault','DELETE',undefined,phone)).status,403);
+assert.equal((await call('vault','DELETE',undefined,host.token)).status,200);
+assert.equal((await call('state','GET',undefined,phone)).status,401);
+const expired=await call('code','POST',{},other.token);sql.prepare('UPDATE pairs SET expiry=0 WHERE code=?').run(expired.code);
+assert.equal((await call('claim','POST',{code:expired.code,token:'bcde'.repeat(16)})).status,404);
+console.log('PASS: anonymous calculator, device pairing approval, isolation, one-time and expiry, bidirectional revisions, conflict, owner deletion');
