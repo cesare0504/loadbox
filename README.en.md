@@ -1,4 +1,4 @@
-# LoadBox · 装柜吧 v1.19
+# LoadBox · 装柜吧 v1.20
 
 [简体中文 README](README.md)
 
@@ -14,10 +14,11 @@ Need to use it directly in a phone browser or sync two devices? Open the separat
 
 The repository retains the earlier sync server source for reference. The offline ZIP does not include or use those files.
 
-## New in v1.19
+## New in v1.20: separate sizes and three views
 
-- **Compare layouts:** try alternatives with one cargo list without relaxing specified positions or required quantities. The selected layout is reflected in the diagram and exports.
-- **A4 loading sheet:** print the selected layout, load order, loaded and remaining cargo, and a place to note on-site changes. Use your system print dialog to save a PDF.
+- Enable **Separate by package specification** in Loading rules. Cargo of the same type and entered exterior dimensions shares a zone: length and outer diameter for rolls; length, width and height for cartons and pallets. No order numbers are needed. Different groups do not mix or stack across zones.
+- To specify sequence, enter a group order on any matching line. Lower numbers go in first, starting at the front; unnumbered groups follow the list. If fixed locations or a manual accessory zone conflict, clear those rules or turn grouping off. Keeping groups separate can reduce loaded capacity.
+- The A4 loading sheet uses matching R/B/P codes across top, side and door-end views, with a size-based list and a space for on-site changes. View overlaps can obscure cargo; refer to the table for counts.
 
 ## Features
 
