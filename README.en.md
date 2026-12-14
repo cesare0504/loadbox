@@ -1,4 +1,4 @@
-# LoadBox · 装柜吧 v1.27
+# LoadBox · 装柜吧 v2.0.0
 
 [简体中文 README](README.md)
 
@@ -6,9 +6,9 @@ A 3D load planner built for textile and apparel shipping teams, with support for
 
 ## Quick start
 
-**[Open LoadBox in your browser](https://loadbox-cn.pages.dev/)** · Plan a load, check the 3D view and export a loading list on your phone or computer without signing in. The “offline” label refers to local calculation. Plans and loading records stay in this browser.
+**[Open LoadBox in your browser](https://loadbox-cn.pages.dev/)** · Plan a load, check the 3D view and export a loading list on your phone or computer without signing in. Calculations run locally. Cloud storage is opt-in.
 
-For six-digit device pairing, continue using the [original sync site](https://cargo-workbench-sync.ybx1247185403.chatgpt.site). Sync is not enabled on the new site. Before switching sites or devices, export a full backup under **Loading log** and import the JSON under **Examples / New plan**. Browser records do not transfer automatically.
+If the pairing button is available, create a vault and enter its one-time six-digit code on the second device within five minutes. Compare the fingerprints before approving. Sync manually after edits. Back up both versions if a conflict occurs. The [original site](https://cargo-workbench-sync.ybx1247185403.chatgpt.site) has separate storage and codes. Before switching sites or devices, export a full backup under **Loading log** and import the JSON under **Examples / New plan**. Browser records do not transfer automatically.
 
 ### Offline use
 
@@ -16,7 +16,14 @@ For six-digit device pairing, continue using the [original sync site](https://ca
 2. Open the extracted `index.html` in Chrome or Edge. The single file is self-contained and works without internet access.
 3. Use the language switch at the top. Choose **Examples / New plan** to try a sample load, or start with your own cargo.
 
-The repository retains the earlier sync server source for reference. The offline ZIP does not include or use those files.
+The offline ZIP never connects to a server. [Get v1.27](https://github.com/cesare0504/loadbox/releases/tag/v1.27.0).
+
+## v2.0 · Guided setup and joint packing
+
+- Select a container before setting rules and entering cargo. Review the suggested stack limits and adjust them as necessary.
+- Compare grouped layouts under weight, orientation and stack constraints. Check missing quantities, three views, loading lists and actual records.
+- The 40HQ regression case fits 300 rolls, 200 large cartons and 491 small cartons at 28,685 kg. Just 5 kg remains. Verify concentrated loads, support, securing and door clearance on site.
+- On Node.js 22.13+ run npm test or npm run build. Outputs are dist/offline, dist/static and dist/pages. For sync, bind a dedicated D1 database as DB. The first API request creates tables. The server stores work snapshots after vault creation. Protect paired devices.
 
 ## New in v1.20: separate sizes and three views
 

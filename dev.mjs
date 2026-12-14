@@ -19,7 +19,7 @@ if(!sql.prepare("SELECT 1 FROM sqlite_master WHERE name='vaults'").get()){
 function adapter(){
  return {
   prepare(statement){
-   return {bind(...args){
+   return {async run(){return this.bind().run()},bind(...args){
     const p=sql.prepare(statement);
     return {async first(){return p.get(...args)},async run(){return {meta:{changes:Number(p.run(...args).changes)}}}};
    }};

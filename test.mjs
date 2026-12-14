@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import site from './dist/server/index.js';
 const sql=new DatabaseSync(':memory:');sql.exec('PRAGMA foreign_keys=ON');
 sql.exec((await readFile('schema.sql','utf8')).replaceAll('--> statement-breakpoint',''));
-const DB={prepare(statement){return {bind(...args){const p=sql.prepare(statement);return {
+const DB={prepare(statement){return {run:async()=>sql.prepare(statement).run(),bind(...args){const p=sql.prepare(statement);return {
  async first(){return p.get(...args)},async run(){return {meta:{changes:Number(p.run(...args).changes)}}}
 }}}},async batch(q){sql.exec('BEGIN');try{const a=[];for(const x of q)a.push(await x.run());sql.exec('COMMIT');return a}catch(e){sql.exec('ROLLBACK');throw e}}};
 const snap=label=>({schema:'rollworkbench-2',state:{items:[],label},db:{profiles:[],records:[]}});

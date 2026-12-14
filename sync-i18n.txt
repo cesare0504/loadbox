@@ -1,0 +1,80 @@
+六位码同步|Pair devices
+仅在此站内配对。修改后点击「立即同步」，旧站的配对码不能跨站使用。|Pair within this site only. Select Sync now after edits. Old-site codes cannot be used here.
+试算在本机完成。开启同步后可手动同步方案、规格和实装记录。|Calculations run locally. Enable sync to share plans, profiles and loading logs manually.
+请先恢复上次方案或选择云端副本。|Resume your previous plan or choose the cloud copy.
+检测到本机修改，请重新配对。|Local data changed. Pair again.
+云端备份格式不完整，本机资料未更改|Invalid cloud backup. Local data is unchanged.
+请在原设备确认这个校验号：|Verify this number on the original device
+取消等待|Cancel request
+不连接也能完整试算。开启后，本机当前方案、规格档案和实装记录才会存入私人云端资料库。|All calculations work without a connection. Enable sync to upload your plan, profiles and loading log to a private vault.
+开启同步|Enable sync
+连接已有文件夹|Join an existing vault
+另一台设备也改了资料，本机和云端都没被覆盖。请先下载本机备份，再决定是否使用云端副本。|Both devices made changes. Neither copy was overwritten. Export a local backup before choosing the cloud copy.
+导出本机完整备份|Export local backup
+使用云端副本|Use cloud copy
+生成六位配对码|Create pairing code
+立即同步|Sync now
+断开本机|Disconnect this device
+删除云端资料库|Delete vault
+配对码（五分钟内有效，仅一次）：|Single-use code, valid for five minutes
+新设备校验号：|New device check number
+与手机上显示的一致才确认。|Approve only if the numbers match.
+确认配对|Approve connection
+已同步。|Synced.
+检测到双端同时修改。|Both copies changed.
+已收到另一台设备的更新。|Received changes from another device.
+本机资料仍保留。|Local data retained.
+有同步冲突，资料均未覆盖。|Sync conflict. Both copies retained.
+这台设备已连接。|This device is connected.
+等待原设备确认。|Waiting for approval.
+网页免登录；同步文件夹仅配对设备可访问。|No sign-in required. Only paired devices can access a vault.
+请先填完正在编辑的规格，或将未填完的货量先置零。|Complete your plan first or set incomplete quantities to zero.
+开启后会把当前方案、常用规格和实装台账上传到配对设备专用的云端资料库。继续吗？|Upload the current plan, profiles and loading log to a private vault for paired devices?
+私人资料库已创建。用「生成六位配对码」连接另一台设备。|Vault created. Generate a pairing code to add another device.
+本机资料未更改。|Local data unchanged.
+把配对码输入另一台设备，再核对两边的校验号。|Enter the code on the other device, then compare both check numbers.
+六位配对码|Six-digit code
+例如 123456|e.g. 123456
+请求连接|Request access
+返回|Back
+请输入六位数字。|Enter six digits.
+连接后将打开云端副本，当前设备的独有资料不会合并。若需要保留，请先取消并导出完整备份。继续吗？|This will replace local data with the cloud copy. Cancel and export a full backup to keep local edits. Continue?
+已停止等待。若原设备之后批准，请重新生成配对码。|Request cancelled. Generate another code if approved later.
+已批准。另一台设备即将收到资料。|Approved. Data will appear on the other device shortly.
+请先导出本机备份。继续会用云端副本替换当前浏览器里的工作资料。|Export a local backup first. Replace local work with the cloud copy?
+已加载云端副本。|Cloud copy loaded.
+断开这台设备保留本机资料，其他设备不受影响。如果这已是最后一台，需在本机重新创建资料库才能再次同步。确定断开？|Disconnect this device? Local data stays. If this is the last device, a new vault will be needed.
+已断开，本机资料保留。|Disconnected. Local data retained.
+永久删除云端资料库，所有已配对设备都会失去云端访问；各自浏览器的本机副本不会被删除。确认前请先备份。继续吗？|Permanently delete this cloud vault for all paired devices? Local copies remain. Back up before continuing.
+云端资料库已删除，本机副本保留。|Vault deleted. Local copies retained.
+配对等待已过期。|Pairing request expired.
+配对成功，已经可以双端同步。|Paired. You can now sync both ways.
+配对码已过期。|Pairing code expired.
+同步失败|Sync failed
+同步服务暂不可用|Sync unavailable
+资料库暂不可用|Vault unavailable
+方法不支持|Method not supported
+来源不匹配|Origin mismatch
+创建太频繁，请稍后再试|Too many requests. Try later
+资料格式不正确|Invalid data
+尝试过多，请稍后再试|Too many attempts. Try later
+请填写六位数字|Enter six digits
+配对码无效、已用过或过期|Invalid, used or expired code
+此设备尚未连接|Device disconnected
+资料库不存在|Vault unavailable
+同步过于频繁|Sync rate limit reached
+同步数据无效|Invalid sync data
+另一台设备更新过，未覆盖任何数据|Cloud copy changed. No data overwritten
+请稍后再生成|Try again later
+暂时不能生成码|Cannot create a code
+配对码无效|Invalid code
+配对已过期|Pairing expired
+设备校验号不正确|Incorrect check number
+配对请求无效或已过期|Invalid or expired request
+这台设备已连接，或请求已失效|Device already connected or request expired
+只有创建这份资料库的设备可删除云端资料|Only the owner device can delete this vault
+接口不存在|Unknown route
+备份过大，请先导出归档后再同步|Backup too large. Export an archive first
+同步服务暂不可用，本机资料不受影响|Sync unavailable. Local data unchanged
+本机与云端已一致。|Local and cloud copies are up to date.
+请先点击立即同步，再生成配对码。|Select Sync now before generating a pairing code.
