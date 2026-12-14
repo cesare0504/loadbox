@@ -6,11 +6,15 @@
 
 ## 快速开始
 
+**[打开装柜吧网页版](https://loadbox-cn.pages.dev/)** · 手机和电脑均可免登录试算、查看 3D 和导出配载表。方案与实装记录保存在当前浏览器，装柜计算在本机完成。
+
+需要六位码配对的用户请继续使用[原同步站](https://cargo-workbench-sync.ybx1247185403.chatgpt.site)。新网址暂未接入同步。换网址或设备前，在「实装台账」导出完整备份，再到新站「示例 / 新建」导入 JSON。不同网址不会自动继承本机记录。
+
+### 断网使用
+
 1. [下载离线版 ZIP](https://github.com/cesare0504/loadbox/releases/latest/download/LoadBox-offline.zip) 并解压。
 2. 用 Chrome 或 Edge 打开解压后的 `index.html`。它是一个完整的网页文件，断网也能用。
 3. 右上角切换「中文 / EN」。从「示例 / 新建」试装一柜，或录入自己的货物。
-
-想在手机浏览器直接用，或需要双端同步？另开[在线同步版](https://cargo-workbench-sync.ybx1247185403.chatgpt.site)。离线版和在线版各自存数据；迁移时请导出完整备份，再在另一版导入。
 
 仓库里保留了旧版在线服务源码以供参考；离线 ZIP 不包含这些文件，也不需要运行它们。
 

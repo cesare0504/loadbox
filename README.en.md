@@ -6,11 +6,15 @@ A 3D load planner built for textile and apparel shipping teams, with support for
 
 ## Quick start
 
+**[Open LoadBox in your browser](https://loadbox-cn.pages.dev/)** · Plan a load, check the 3D view and export a loading list on your phone or computer without signing in. The “offline” label refers to local calculation. Plans and loading records stay in this browser.
+
+For six-digit device pairing, continue using the [original sync site](https://cargo-workbench-sync.ybx1247185403.chatgpt.site). Sync is not enabled on the new site. Before switching sites or devices, export a full backup under **Loading log** and import the JSON under **Examples / New plan**. Browser records do not transfer automatically.
+
+### Offline use
+
 1. [Download the offline ZIP](https://github.com/cesare0504/loadbox/releases/latest/download/LoadBox-offline.zip) and extract it.
 2. Open the extracted `index.html` in Chrome or Edge. The single file is self-contained and works without internet access.
 3. Use the language switch at the top. Choose **Examples / New plan** to try a sample load, or start with your own cargo.
-
-Need to use it directly in a phone browser or sync two devices? Open the separate [online edition](https://cargo-workbench-sync.ybx1247185403.chatgpt.site). Offline and online data are stored separately. To move your work, export a full backup and import it in the other edition.
 
 The repository retains the earlier sync server source for reference. The offline ZIP does not include or use those files.
 
